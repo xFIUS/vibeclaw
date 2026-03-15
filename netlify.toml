@@ -1,0 +1,131 @@
+[dev]
+  port = 9888
+  targetPort = 5174
+  framework = "#custom"
+  command = "npx vite --port 5174"
+
+[build]
+  command = "npm run flavours:build && node scripts/build-news.mjs && npm run build"
+  publish = "dist-site"
+  functions = "netlify/functions"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+
+[[redirects]]
+  from = "/api/relay"
+  to = "/.netlify/functions/relay"
+  status = 200
+
+[[redirects]]
+  from = "/api/items"
+  to = "/.netlify/functions/items"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/items/*"
+  to = "/.netlify/functions/items/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/explore"
+  to = "/explore.html"
+  status = 200
+
+[[redirects]]
+  from = "/create"
+  to = "/create.html"
+  status = 200
+
+[[redirects]]
+  from = "/create/*"
+  to = "/create.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/wallpapers"
+  to = "/.netlify/functions/wallpapers"
+  status = 200
+
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/articles"
+  to = "/.netlify/functions/articles"
+  status = 200
+
+[[redirects]]
+  from = "/news"
+  to = "/news.html"
+  status = 200
+
+[[redirects]]
+  from = "/forge"
+  to = "/forge.html"
+  status = 200
+
+[[redirects]]
+  from = "/library"
+  to = "/library.html"
+  status = 200
+
+[[redirects]]
+  from = "/chat"
+  to = "/chat.html"
+  status = 200
+
+[[redirects]]
+  from = "/api/subscription/webhook"
+  to = "/.netlify/functions/subscription"
+  status = 200
+
+[[redirects]]
+  from = "/api/subscription"
+  to = "/.netlify/functions/subscription"
+  status = 200
+
+[[redirects]]
+  from = "/api/node-image"
+  to = "/.netlify/functions/node-image"
+  status = 200
+
+[[redirects]]
+  from = "/api/gateway-live"
+  to = "/.netlify/functions/gateway-live"
+  status = 200
+
+[[redirects]]
+  from = "/api/gateway-patch"
+  to = "/.netlify/functions/gateway-patch"
+  status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Embedder-Policy = "credentialless"
+    Cross-Origin-Opener-Policy = "same-origin"

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Servers — vibeclaw | Saved OpenClaw Configurations</title>
+  <meta name="description" content="Your saved OpenClaw server configurations. Boot, edit, or deploy your custom AI agent servers instantly." />
+  <meta name="keywords" content="openclaw, library, saved servers, configurations, vibeclaw">
+  <meta name="author" content="vibeclaw">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vibeclaw.dev/library.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vibeclaw.dev/library.html">
+  <meta property="og:title" content="My Servers — vibeclaw">
+  <meta property="og:description" content="Manage your saved OpenClaw server configurations. Boot, edit, or deploy instantly.">
+  <meta property="og:image" content="https://vibeclaw.dev/og-image.png">
+  <meta property="og:site_name" content="vibeclaw.dev">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@vibeclaw">
+  <meta name="twitter:creator" content="@jasonkneen">
+  <meta name="twitter:title" content="My Servers — vibeclaw">
+  <meta name="twitter:description" content="Manage your saved OpenClaw server configurations.">
+  <meta name="twitter:image" content="https://vibeclaw.dev/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5c5c' stroke-width='1.5'><path d='M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 002 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0022 16z'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap&font-display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #1a1a1a;
+      --border: #2a2a2a;
+      --border-active: #3a3a3a;
+      --text: #999;
+      --text-dim: #666;
+      --text-bright: #e0e0e0;
+      --accent: #ff5c5c;
+      --accent-bg: rgba(255,92,92,0.06);
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --sans: 'DM Sans', system-ui, sans-serif; --code: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace;
+      --mono: 'Fragment Mono', 'JetBrains Mono', 'Menlo', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--sans);
+      background: var(--black);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 32px;
+    }
+    .page-title {
+      font-family: var(--sans);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+    }
+    .page-subtitle {
+      color: var(--text);
+      margin-bottom: 40px;
+    }
+
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .server-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .server-card:hover {
+      border-color: var(--border-active);
+      transform: translateY(-2px);
+    }
+    .server-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .server-card-emoji {
+      font-size: 2rem;
+    }
+    .server-card-name {
+      font-family: var(--sans);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+    .server-card-meta {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+    .server-card-stats {
+      display: flex;
+      gap: 16px;
+      margin: 16px 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+    .server-card-stats span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .server-card-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .skill-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .server-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-card {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-bright);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-card:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-card.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+    }
+    .btn-card.primary:hover { background: #ff7070; color: #000; }
+    .btn-card.danger:hover { border-color: #f44; color: #f44; }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-state .empty-emoji {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .empty-state h2 {
+      font-family: var(--sans);
+      font-size: 1.3rem;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+    }
+    .empty-state p {
+      color: var(--text-dim);
+      margin-bottom: 24px;
+    }
+    .empty-state a {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      padding: 12px 28px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #000;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .empty-state a:hover { background: #ff7070; text-decoration: none; }
+
+    /* ── Toast notifications ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 24px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-bright);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .toast.success {
+      border-color: var(--green);
+      background: rgba(74,222,128,0.05);
+      color: var(--green);
+    }
+    .toast.error {
+      border-color: #f44;
+      background: rgba(255,68,68,0.05);
+      color: #f44;
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: 20px 12px; }
+      .server-grid { grid-template-columns: 1fr; }
+      .toast { bottom: 16px; }
+      #auth-container, #upgrade-container { margin-left: 2px !important; }
+      .auth-login-btn { padding: 3px 6px !important; font-size: 0.55rem !important; }
+      .auth-login-btn svg { width: 9px !important; height: 9px !important; }
+      .auth-user { gap: 4px !important; }
+      .auth-avatar { width: 18px !important; height: 18px !important; }
+      .auth-name { max-width: 50px !important; font-size: 0.55rem !important; }
+      .auth-logout-btn { padding: 2px 4px !important; font-size: 0.5rem !important; }
+    }
+
+    @media (max-width: 380px) {
+      .auth-text { display: none; }
+      .auth-login-btn { padding: 3px 5px !important; }
+      .auth-name { display: none; }
+      .auth-logout-btn { font-size: 0.45rem !important; padding: 2px 3px !important; }
+    }
+  
+    /* ── Canonical Nav ── */
+    nav { background: rgba(0,0,0,0.85); border-bottom: 1px solid #1a1a1a; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 500; }
+    .nav-inner { width: 100%; padding: 0 32px; height: 52px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; }
+    .nav-logo { font-family: var(--mono,'Courier New',monospace); font-size: 0.9rem; font-weight: 600; color: var(--accent,#ff5c5c); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; margin: 0; padding: 0; }
+    .nav-links a { font-family: var(--mono,'Courier New',monospace); font-size: 0.78rem; color: var(--text-dim,#666); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.nav-active { color: var(--text-bright,#fff); }
+    @media (max-width: 600px) { .nav-inner { padding: 0 12px; height: 48px; } .nav-links { gap: 8px; } .nav-links a { font-size: 0.6rem; } .nav-hide-mobile { display: none; } }
+    </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="vibeclaw.dev home"><img src="/logo.png" alt="VibeClaw" style="height:44px;vertical-align:middle;"></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/explore.html">Explore</a></li>
+        <li><a href="/create.html">Create</a></li>
+        <li class="nav-hide-mobile"><a href="/forge.html">Forge</a></li>
+        <li class="nav-hide-mobile"><a href="/news.html">News</a></li>
+        <li class="nav-hide-mobile"><a href="/docs/">Docs</a></li>
+        <li class="nav-more-wrap" style="position:relative;">
+          <button id="nav-more-btn" style="background:none;border:1px solid #1a1a1a;border-radius:6px;padding:3px 8px;font-family:var(--mono,'Courier New',monospace);font-size:0.62rem;color:#666;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;white-space:nowrap;">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div id="nav-more-menu" style="display:none;position:absolute;top:calc(100% + 6px);right:0;background:#111;border:1px solid #222;border-radius:8px;padding:6px 0;min-width:180px;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+            <a href="/library.html" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">My Library</a>
+            <a href="/gallery.html" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">Wallpapers</a>
+            <div style="height:1px;background:#222;margin:4px 0;"></div>
+            <a href="https://openclaw.ai" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">OpenClaw</a>
+            <a href="https://github.com/jasonkneen/vibeclaw" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">GitHub</a>
+            <a href="https://x.com/i/communities/2023680827435978937" style="display:flex;align-items:center;gap:6px;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;"><svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Community</a>
+          </div>
+        </li>
+        <li id="auth-container" style="margin-left:4px;"></li>
+      </ul>
+    </div>
+  </nav>
+<script>
+(function(){
+  var btn=document.getElementById('nav-more-btn'),menu=document.getElementById('nav-more-menu');
+  if(!btn||!menu)return;
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.style.display!=='none';menu.style.display=o?'none':'block';btn.style.borderColor=o?'#1a1a1a':'#ff5c5c';btn.style.color=o?'#666':'#ff5c5c';});
+  document.addEventListener('click',function(){menu.style.display='none';btn.style.borderColor='#1a1a1a';btn.style.color='#666';});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('mouseenter',function(){a.style.background='#1a1a1a';});a.addEventListener('mouseleave',function(){a.style.background='transparent';});});
+  var path=location.pathname.replace(/\/$/,'')||'/';
+  document.querySelectorAll('.nav-links a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&path.endsWith(h))a.classList.add('nav-active');});
+})();
+</script>
+
+  <main class="page">
+    <h1 class="page-title">My Servers</h1>
+    <p class="page-subtitle">Your saved OpenClaw server configurations. Boot, edit, or deploy any of them.</p>
+
+    <div id="server-grid" class="server-grid"></div>
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <div class="empty-emoji"><img src="/crab.png" alt="VibeClaw mascot" style="width:80px;filter:drop-shadow(0 0 20px rgba(255,92,92,0.2));"></div>
+      <h2>No servers yet</h2>
+      <p>Build your first custom OpenClaw server in ClawForge.</p>
+      <a href="/forge.html">Start Building</a>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ── Toast notification system ──
+    function showToast(message, type = 'success', duration = 3000) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast show ' + type;
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, duration);
+    }
+
+    // ── Library management ──
+    let currentLibrary = [];
+    let isCloudMode = false;
+
+    async function loadLibrary() {
+      const user = VibeclawAuth.getUser();
+      
+      if (user) {
+        // Logged in - fetch from cloud
+        try {
+          const cloudServers = await VibeclawAPI.getServers();
+          // Normalize cloud data: cloud servers have {id, name, spec, template, createdAt, updatedAt}
+          // We need to extract and flatten the spec
+          currentLibrary = cloudServers.map(cs => ({
+            ...cs.spec,
+            id: cs.id,
+            name: cs.name,
+            _cloudId: cs.id,
+            _isCloud: true
+          }));
+          // Also save to localStorage as cache
+          localStorage.setItem('clawforge-library', JSON.stringify(currentLibrary));
+          isCloudMode = true;
+          return currentLibrary;
+        } catch (err) {
+          console.warn('Cloud sync unavailable:', err.message);
+          // Silently fall back to localStorage
+          isCloudMode = false;
+          try {
+            currentLibrary = JSON.parse(localStorage.getItem('clawforge-library') || '[]');
+            return currentLibrary;
+          } catch { return []; }
+        }
+      } else {
+        // Not logged in - use localStorage
+        isCloudMode = false;
+        try {
+          currentLibrary = JSON.parse(localStorage.getItem('clawforge-library') || '[]');
+          return currentLibrary;
+        } catch { return []; }
+      }
+    }
+
+    function saveLibrary(lib) {
+      localStorage.setItem('clawforge-library', JSON.stringify(lib));
+      currentLibrary = lib;
+    }
+
+    async function renderLibrary() {
+      const library = await loadLibrary();
+      const grid = document.getElementById('server-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (library.length === 0) {
+        grid.style.display = 'none';
+        empty.style.display = '';
+        return;
+      }
+
+      grid.style.display = '';
+      empty.style.display = 'none';
+
+      // Add sync indicator to page title
+      const subtitle = document.querySelector('.page-subtitle');
+      if (subtitle) {
+        const cloudIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" style="width:12px;height:12px;vertical-align:-1px;margin-right:3px;"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>';
+        const localIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px;vertical-align:-1px;margin-right:3px;"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>';
+        const indicator = isCloudMode 
+          ? `<span style="color:var(--green);font-family:var(--mono);font-size:0.75rem;margin-left:8px;">${cloudIcon}Synced</span>` 
+          : `<span style="color:var(--text-dim);font-family:var(--mono);font-size:0.75rem;margin-left:8px;">${localIcon}Local only</span>`;
+        subtitle.innerHTML = 'Your saved OpenClaw server configurations. Boot, edit, or deploy any of them. ' + indicator;
+      }
+
+      grid.innerHTML = library.map((srv, idx) => {
+        const agentCount = (srv.agents || []).length;
+        const skillCount = (srv.skills || []).length;
+        const runtime = srv.runtime?.type || 'standard';
+        const model = srv.runtime?.model?.model || 'unknown';
+        const modelShort = model.split('/').pop().replace(':free', '');
+        const skills = (srv.skills || []).map(s => {
+          const name = s.source ? s.source.replace('builtin:', '') : s.name || '?';
+          return `<span class="skill-tag">${escHtml(name)}</span>`;
+        }).join('');
+
+        return `
+          <div class="server-card" data-idx="${idx}">
+            <div class="server-card-header">
+              <span class="server-card-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;"><rect x="3" y="3" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+              <div>
+                <div class="server-card-name">${escHtml(srv.name || 'Untitled')}</div>
+                <div class="server-card-meta">${runtime} · ${modelShort}</div>
+              </div>
+            </div>
+            <div class="server-card-stats">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px;vertical-align:-1px;margin-right:2px;"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0113 0"/></svg>${agentCount} agent${agentCount !== 1 ? 's' : ''}</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px;vertical-align:-1px;margin-right:2px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>${skillCount} skill${skillCount !== 1 ? 's' : ''}</span>
+            </div>
+            <div class="server-card-skills">${skills}</div>
+            <div class="server-card-actions">
+              <button class="btn-card primary" data-action="boot" data-idx="${idx}"><svg viewBox="0 0 24 24" fill="currentColor" style="width:10px;height:10px;margin-right:4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>Boot</button>
+              <a class="btn-card" href="/forge.html?load=${idx}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:10px;height:10px;margin-right:4px;"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</a>
+              <button class="btn-card" data-action="export" data-idx="${idx}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:10px;height:10px;margin-right:4px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
+              <button class="btn-card" data-action="duplicate" data-idx="${idx}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:10px;height:10px;margin-right:4px;"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Duplicate</button>
+              <button class="btn-card danger" data-action="delete" data-idx="${idx}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:10px;height:10px;margin-right:4px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Bind actions
+      grid.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idx = parseInt(btn.dataset.idx);
+          const action = btn.dataset.action;
+          const srv = currentLibrary[idx];
+
+          if (action === 'boot') {
+            sessionStorage.setItem('forge-preview-spec', JSON.stringify(srv));
+            window.location.href = '/?preview=forge';
+          } else if (action === 'export') {
+            const blob = new Blob([JSON.stringify(srv, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${(srv.name || 'server').toLowerCase().replace(/[^a-z0-9]/g, '-')}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+          } else if (action === 'duplicate') {
+            const copy = JSON.parse(JSON.stringify(srv));
+            copy.id = 'srv_' + Math.random().toString(36).slice(2, 10);
+            copy.name = (copy.name || 'Server') + ' (copy)';
+            delete copy._cloudId;
+            delete copy._isCloud;
+            currentLibrary.push(copy);
+            saveLibrary(currentLibrary);
+            await renderLibrary();
+          } else if (action === 'delete') {
+            if (confirm(`Delete "${srv.emoji || ''} ${srv.name}"?`)) {
+              // If cloud mode and server has cloud ID, delete from cloud
+              if (isCloudMode && srv._cloudId) {
+                try {
+                  await VibeclawAPI.deleteServer(srv._cloudId);
+                  showToast(`Deleted "${srv.name}" from cloud`, 'success');
+                } catch (err) {
+                  console.error('Cloud delete error:', err);
+                  showToast(`Cloud delete failed: ${err.message}`, 'error', 4000);
+                }
+              } else {
+                showToast(`Deleted "${srv.name}" locally`, 'success');
+              }
+              // Remove from local library
+              currentLibrary.splice(idx, 1);
+              saveLibrary(currentLibrary);
+              await renderLibrary();
+            }
+          }
+        });
+      });
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  </script>
+
+  <script src="/auth.js"></script>
+    <script src="/features.js"></script>
+  <script>
+    // Always render library first from localStorage, then enhance with auth
+    renderLibrary();
+    VibeclawAuth.init().then(() => {
+      VibeclawAuth.renderButton('auth-container');
+      VibeclawFeatures.renderUpgradeButton('upgrade-container');
+      VibeclawFeatures.checkPro();
+      // Re-render with cloud data if logged in
+      renderLibrary();
+    }).catch(() => {
+      // Auth widget failed to load -- library still works from localStorage
+      console.warn('Auth unavailable, using local storage only');
+    });
+  </script>
+
+  <script src="/clawdio.js"></script>
+</body>
+</html>

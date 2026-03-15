@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore the Community | VibeClaw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap');
+
+    :root {
+      --black: #0a0a0a;
+      --surface: #111;
+      --surface-hover: #141414;
+      --border: #222;
+      --border-hover: #2a2a2a;
+      --accent: #ff5c5c;
+      --text: #999;
+      --text-dim: #555;
+      --text-bright: #e0e0e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Fragment Mono', monospace;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-bright);
+    }
+
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navigation — canonical */
+    nav { background: rgba(0,0,0,0.85); border-bottom: 1px solid #1a1a1a; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 500; }
+    .nav-inner { width: 100%; padding: 0 32px; height: 52px; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; }
+    .nav-logo { font-family: var(--mono,'Courier New',monospace); font-size: 0.9rem; font-weight: 600; color: var(--accent,#ff5c5c); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; margin: 0; padding: 0; }
+    .nav-links a { font-family: var(--mono,'Courier New',monospace); font-size: 0.78rem; color: var(--text-dim,#666); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; transition: color 0.15s; }
+    .nav-links a:hover, .nav-links a.nav-active { color: var(--text-bright,#fff); }
+    .nav-hide-mobile {}
+    @media (max-width: 600px) { .nav-inner { padding: 0 12px; height: 48px; } .nav-links { gap: 8px; } .nav-links a { font-size: 0.6rem; } .nav-hide-mobile { display: none; } }
+
+    /* Hero */
+    .hero {
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    .search-bar {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-bright);
+      font-family: 'Fragment Mono', monospace;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Type Chips — sticky filter bar */
+    .type-chips-section {
+      position: sticky;
+      top: 52px; /* nav height */
+      z-index: 100;
+      background: transparent;
+      padding: 12px 2rem 10px;
+    }
+    .type-chips-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .type-chips-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      opacity: 0.5;
+    }
+    .type-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+    .type-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .type-chip:hover {
+      border-color: rgba(255,92,92,0.4);
+      color: var(--text-bright);
+      background: rgba(255,92,92,0.06);
+    }
+    .type-chip.active {
+      border-color: var(--accent);
+      background: rgba(255,92,92,0.12);
+      color: var(--accent);
+    }
+    /* Active per-type */
+    .type-chip[data-type="servers"].active   { border-color: #60a5fa; background: rgba(59,130,246,0.12);  color: #60a5fa; }
+    .type-chip[data-type="skills"].active    { border-color: #c084fc; background: rgba(168,85,247,0.12);  color: #c084fc; }
+    .type-chip[data-type="plugins"].active   { border-color: #fb923c; background: rgba(249,115,22,0.12);  color: #fb923c; }
+    .type-chip[data-type="tools"].active     { border-color: #4ade80; background: rgba(34,197,94,0.12);   color: #4ade80; }
+    .type-chip[data-type="models"].active    { border-color: #f472b6; background: rgba(236,72,153,0.12);  color: #f472b6; }
+    .type-chip[data-type="recipes"].active   { border-color: #facc15; background: rgba(234,179,8,0.12);   color: #facc15; }
+    .type-chip[data-type="knowledge"].active { border-color: #22d3ee; background: rgba(6,182,212,0.12);   color: #22d3ee; }
+    .type-chip svg { opacity: 0.7; flex-shrink: 0; }
+    .type-chip.active svg { opacity: 1; }
+    .type-chip-count {
+      font-size: 0.65rem;
+      opacity: 0.6;
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 1px 6px;
+      margin-left: 2px;
+    }
+    .type-chip.active .type-chip-count {
+      opacity: 1;
+    }
+    .type-chip[data-type="servers"].active .type-chip-count { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .type-chip[data-type="skills"].active .type-chip-count  { background: rgba(168,85,247,0.2); color: #c084fc; }
+    .type-chip[data-type="plugins"].active .type-chip-count { background: rgba(249,115,22,0.2); color: #fb923c; }
+    .type-chip[data-type="tools"].active .type-chip-count   { background: rgba(34,197,94,0.2);  color: #4ade80; }
+    .type-chip[data-type="models"].active .type-chip-count  { background: rgba(236,72,153,0.2); color: #f472b6; }
+    .type-chip[data-type="recipes"].active .type-chip-count { background: rgba(234,179,8,0.2);  color: #facc15; }
+    .type-chip[data-type="knowledge"].active .type-chip-count { background: rgba(6,182,212,0.2); color: #22d3ee; }
+    .type-chip[data-type="all"].active .type-chip-count     { background: rgba(255,255,255,0.12); color: var(--text); }
+    .type-chip-all {
+      border-color: rgba(255,255,255,0.1);
+      color: var(--text-bright);
+    }
+    .type-chip-all.active {
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+    }
+    /* Sort chips */
+    .sort-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .sort-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 20px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-dim); font-family: var(--mono); font-size: 0.72rem;
+      cursor: pointer; transition: all 0.15s; user-select: none; white-space: nowrap;
+    }
+    .sort-chip:hover { border-color: rgba(255,255,255,0.15); color: var(--text-bright); }
+    .sort-chip.active {
+      border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.07); color: #fff;
+    }
+
+
+    /* Section Container */
+    .section {
+      max-width: 1400px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .section h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Item Grid */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Horizontal Scroll */
+    .horizontal-scroll {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .horizontal-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .horizontal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .horizontal-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    .horizontal-scroll .item-card {
+      min-width: 320px;
+    }
+
+    /* Item Card */
+    .item-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      transition: all 0.22s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+
+    /* Per-type glow on hover */
+    .item-card:has(.badge-servers):hover  { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(96,165,250,0.2), 0 0 20px rgba(96,165,250,0.08), inset 0 1px 0 rgba(96,165,250,0.06); border-color: rgba(96,165,250,0.3); }
+    .item-card:has(.badge-skills):hover   { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(192,132,252,0.2), 0 0 20px rgba(192,132,252,0.08), inset 0 1px 0 rgba(192,132,252,0.06); border-color: rgba(192,132,252,0.3); }
+    .item-card:has(.badge-plugins):hover  { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(251,146,60,0.2), 0 0 20px rgba(251,146,60,0.08), inset 0 1px 0 rgba(251,146,60,0.06); border-color: rgba(251,146,60,0.3); }
+    .item-card:has(.badge-tools):hover    { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(74,222,128,0.2), 0 0 20px rgba(74,222,128,0.08), inset 0 1px 0 rgba(74,222,128,0.06); border-color: rgba(74,222,128,0.3); }
+    .item-card:has(.badge-models):hover   { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(244,114,182,0.2), 0 0 20px rgba(244,114,182,0.08), inset 0 1px 0 rgba(244,114,182,0.06); border-color: rgba(244,114,182,0.3); }
+    .item-card:has(.badge-recipes):hover  { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(250,204,21,0.2), 0 0 20px rgba(250,204,21,0.08), inset 0 1px 0 rgba(250,204,21,0.06); border-color: rgba(250,204,21,0.3); }
+    .item-card:has(.badge-knowledge):hover{ box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,211,238,0.2), 0 0 20px rgba(34,211,238,0.08), inset 0 1px 0 rgba(34,211,238,0.06); border-color: rgba(34,211,238,0.3); }
+
+    .item-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .type-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-servers { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .badge-skills { background: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .badge-plugins { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+    .badge-tools { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+    .badge-models { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
+    .badge-recipes { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+    .badge-knowledge { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+
+    .item-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-card-description {
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .item-card-author {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+    }
+
+    .item-card-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    .item-card-stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats-left {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .item-card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-mini {
+      padding: 0.35rem 0.75rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 0.8rem;
+      font-family: 'Fragment Mono', monospace;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Filters and Tabs */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .tab.active {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      color: var(--accent);
+    }
+
+    .sort-select {
+      padding: 0.5rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Load More */
+    .load-more {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .btn-load {
+      padding: 0.75rem 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-bright);
+      font-family: 'Fragment Mono', monospace;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-load:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .faq h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .faq-question:hover {
+      background: var(--surface-hover);
+    }
+
+    .faq-question h3 {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s;
+      display: inline-block;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-answer-content {
+      padding: 0 1.5rem 1.25rem 1.5rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-dim);
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .empty-state h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    /* Item Detail Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem;
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: var(--accent);
+    }
+
+    .modal-header {
+      margin-bottom: 2rem;
+    }
+
+    .modal-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .modal-description {
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .modal-readme {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .modal-readme h1, .modal-readme h2, .modal-readme h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-readme h1:first-child,
+    .modal-readme h2:first-child,
+    .modal-readme h3:first-child {
+      margin-top: 0;
+    }
+
+    .modal-files {
+      margin-bottom: 2rem;
+    }
+
+    .modal-files h3 {
+      margin-bottom: 1rem;
+    }
+
+    .file-list {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .file-item {
+      padding: 0.5rem;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-family: 'Fragment Mono', monospace;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #ff4040;
+    }
+
+    .btn-action.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-bright);
+    }
+
+    .btn-action.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .item-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tabs {
+        flex-direction: column;
+      }
+
+      .modal-content {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+
+      .modal-header h2 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Loading Spinner */
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-dim);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  
+    </style>
+</head>
+<body>
+  <div id="hero-bg" style="position:fixed;top:15%;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden;">
+    <canvas id="hero-canvas" style="width:100%;height:100%;opacity:0.4;"></canvas>
+  </div>
+
+  <!-- Nav -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="vibeclaw.dev home"><img src="/logo.png" alt="VibeClaw" style="height:44px;vertical-align:middle;"></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/explore.html" class="nav-active">Explore</a></li>
+        <li><a href="/create.html">Create</a></li>
+        <li class="nav-hide-mobile"><a href="/forge.html">Forge</a></li>
+        <li class="nav-hide-mobile"><a href="/news.html">News</a></li>
+        <li class="nav-hide-mobile"><a href="/docs/">Docs</a></li>
+        <li class="nav-more-wrap" style="position:relative;">
+          <button id="nav-more-btn" style="background:none;border:1px solid #1a1a1a;border-radius:6px;padding:3px 8px;font-family:var(--mono,'Courier New',monospace);font-size:0.62rem;color:#666;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;white-space:nowrap;">More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div id="nav-more-menu" style="display:none;position:absolute;top:calc(100% + 6px);right:0;background:#111;border:1px solid #222;border-radius:8px;padding:6px 0;min-width:180px;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+            <a href="/library.html" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">My Library</a>
+            <a href="/gallery.html" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">Wallpapers</a>
+            <div style="height:1px;background:#222;margin:4px 0;"></div>
+            <a href="https://openclaw.ai" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">OpenClaw</a>
+            <a href="https://github.com/jasonkneen/vibeclaw" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;">GitHub</a>
+            <a href="https://x.com/i/communities/2023680827435978937" style="display:flex;align-items:center;gap:6px;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;"><svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Community</a>
+          </div>
+        </li>
+        <li id="auth-container" style="margin-left:4px;"></li>
+      </ul>
+    </div>
+  </nav>
+  <script>
+  (function(){
+    var btn=document.getElementById('nav-more-btn'),menu=document.getElementById('nav-more-menu');
+    if(!btn||!menu)return;
+    btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.style.display!=='none';menu.style.display=o?'none':'block';btn.style.borderColor=o?'#1a1a1a':'#ff5c5c';btn.style.color=o?'#666':'#ff5c5c';});
+    document.addEventListener('click',function(){menu.style.display='none';btn.style.borderColor='#1a1a1a';btn.style.color='#666';});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('mouseenter',function(){a.style.background='#1a1a1a';});a.addEventListener('mouseleave',function(){a.style.background='transparent';});});
+    var path=location.pathname.replace(/\/$/,'')||'/';
+    document.querySelectorAll('.nav-links a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&path.endsWith(h))a.classList.add('nav-active');});
+  })();
+  </script>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Explore the Community</h1>
+    <p>Discover servers, skills, plugins, tools, and more created by the VibeClaw community</p>
+    <div class="search-bar">
+      <input type="text" id="globalSearch" placeholder="Search everything...">
+    </div>
+  </section>
+
+  <!-- Type Chips -->
+  <div class="type-chips-section">
+    <div class="type-chips-inner">
+      <div class="type-chips" id="typeCards">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sort Chips -->
+  <div style="display:flex;justify-content:center;padding:12px 0 4px;">
+    <div class="sort-chips" id="sortChips">
+      <button class="sort-chip active" data-sort="recent">✨ New</button>
+      <button class="sort-chip" data-sort="popular">🔥 Trending</button>
+      <button class="sort-chip" data-sort="downloads">⬇ Downloads</button>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <section class="section">
+    <div class="item-grid" id="mainGrid">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+    <div class="load-more" id="loadMoreContainer" style="display: none;">
+      <button class="btn-load" id="loadMoreBtn">Load More</button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>What are Agent Skills?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          Agent Skills are reusable capabilities that can be added to any AI coding assistant. They define instructions, tools, and workflows that extend what your AI can do — like camera control, smart home integration, or specialized development workflows.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>How do I install a skill?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          Click "Fork" or "Download" on any item. For OpenClaw, skills go in your workspace's <code>skills/</code> folder. Most items include installation instructions in their README.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>What's the difference between Skills, Plugins, and Tools?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          <strong>Skills</strong> are high-level capabilities with instructions and workflows. <strong>Plugins</strong> are code extensions for specific platforms (Claude Code, Cursor, etc.). <strong>Tools</strong> are lower-level building blocks (MCP servers, REST APIs, CLI utilities) that can be used by multiple systems.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>Can I share my creations?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          Absolutely! Head to the <a href="forge.html" style="color: var(--accent);">Forge</a> to upload your servers, skills, plugins, and other creations. The more the community shares, the more powerful everyone's agents become.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>What are Virtual Models?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          Virtual Models are custom AI model endpoints that you can add to your agent. They can be fine-tuned models, specialized agents, or even workflow wrappers that combine multiple models for specific tasks.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>How do Knowledge Bases work?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          Knowledge Bases are curated collections of documents, APIs, and context that give your agent deep expertise in specific domains. They can include documentation, code examples, best practices, and reference materials.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h3>Are these compatible with other AI tools?</h3>
+        <span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="faq-answer">
+        <div class="faq-answer-content">
+          Many items are designed to work across multiple platforms. Skills often work with any AI assistant that supports custom instructions. MCP servers work with Claude Desktop, Cursor, and other MCP-compatible tools. Check each item's README for compatibility details.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Item Detail Modal -->
+  <div class="modal" id="itemModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-header">
+        <div id="modalBadge"></div>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+      <div class="modal-description" id="modalDescription"></div>
+      <div class="modal-readme" id="modalReadme"></div>
+      <div class="modal-files" id="modalFilesSection" style="display: none;">
+        <h3>Files</h3>
+        <div class="file-list" id="modalFiles"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action" id="modalDownload">Download</button>
+        <button class="btn-action secondary" id="modalFork">Fork</button>
+        <button class="btn-action secondary" id="modalFavourite">★ Favourite</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Type definitions
+    const TYPES = [
+      { id: 'servers', name: 'Servers', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>', description: 'OpenClaw server configurations', color: 'servers' },
+      { id: 'skills', name: 'Skills', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>', description: 'Agent skills for any AI coding tool', color: 'skills' },
+      { id: 'plugins', name: 'Plugins', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/><circle cx="12" cy="5" r="3"/></svg>', description: 'Extensions for Claude Code, Cursor, etc.', color: 'plugins' },
+      { id: 'tools', name: 'Tools', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>', description: 'Reusable tools for MCP, ACP, REST', color: 'tools' },
+      { id: 'models', name: 'Models', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>', description: 'Custom AI model endpoints', color: 'models' },
+      { id: 'recipes', name: 'Recipes', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>', description: 'Shared server setups & configs', color: 'recipes' },
+      { id: 'knowledge', name: 'Knowledge', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:inline-block;vertical-align:-2px;"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>', description: 'Document collections & knowledge bases', color: 'knowledge' }
+    ];
+
+    // State
+    let allItems = [];
+    let filteredItems = [];
+    let activeTypes = new Set(); // empty = show all
+    let currentSort = 'recent';
+    let currentPage = 0;
+    const ITEMS_PER_PAGE = 12;
+    let searchTimeout = null;
+
+    // Transform explore-cache.json entries into card-compatible items
+    function cacheToItems(cache) {
+      const items = [];
+      const typeMap = {
+        servers: 'servers', skills: 'skills', plugins: 'plugins',
+        tools: 'tools', models: 'models', recipes: 'recipes', knowledge: 'knowledge'
+      };
+      for (const [type, entries] of Object.entries(cache)) {
+        if (type === 'meta' || !Array.isArray(entries)) continue;
+        entries.forEach((entry, i) => {
+          items.push({
+            id: `${type}-${i}`,
+            type: typeMap[type] || type,
+            title: entry.name,
+            description: [entry.category, entry.source, entry.context, entry.pricing].filter(Boolean).join(' · '),
+            author: entry.source || entry.category || '',
+            url: entry.url,
+            tags: [entry.source, entry.category].filter(Boolean).slice(0, 2),
+            upvotes: 0,
+            downloads: 0
+          });
+        });
+      }
+      return items;
+    }
+
+    const EXPLORE_CACHE_ITEMS = [{"id": "servers-0", "type": "servers", "title": "Brave Search", "description": "An MCP server implementation that integrates the Brave Search API, providing both web and local search capabilities.", "author": "glama.ai", "url": "https://glama.ai/mcp/servers/@modelcontextprotocol/brave-search", "tags": ["glama.ai"], "upvotes": 0, "downloads": 0}, {"id": "servers-1", "type": "servers", "title": "Filesystem", "description": "Provides tools for reading, writing, and managing local files and directories via MCP. Supports recursive directory listing, file creation, and path-based access.", "author": "mcp.so", "url": "https://mcp.so/server/filesystem", "tags": ["mcp.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-2", "type": "servers", "title": "Puppeteer (browser automation)", "description": "Browser automation via Puppeteer for Claude. Take screenshots, navigate pages, fill forms, and extract web content through a headless Chrome instance.", "author": "mcp.so", "url": "https://mcp.so/server/puppeteer/modelcontextprotocol", "tags": ["mcp.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-3", "type": "servers", "title": "GitHub (official)", "description": "GitHub's official MCP Server", "author": "github", "url": "https://github.com/github/github-mcp-server", "tags": ["github"], "upvotes": 0, "downloads": 0}, {"id": "servers-4", "type": "servers", "title": "Firecrawl (web scraping)", "description": "Web scraping and crawling via Firecrawl. Converts websites into LLM-ready markdown, supports crawling entire sites, and handles JavaScript-rendered content.", "author": "mcp.so", "url": "https://mcp.so/server/firecrawl-mcp-server/mendableai", "tags": ["mcp.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-5", "type": "servers", "title": "Sequential Thinking", "description": "Dynamic problem-solving through structured thought sequences. Breaks complex problems into sequential steps, enabling adaptive reasoning and multi-phase solutions.", "author": "mcp.so", "url": "https://mcp.so/server/sequentialthinking/modelcontextprotocol", "tags": ["mcp.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-6", "type": "servers", "title": "Playwright (Microsoft)", "description": "Browser automation via Microsoft Playwright MCP. Interact with web pages, take screenshots, click elements, fill forms, and run accessibility checks.", "author": "mcp.so", "url": "https://mcp.so/server/playwright-mcp/microsoft", "tags": ["mcp.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-7", "type": "servers", "title": "Context7 (live code docs)", "description": "Context7 MCP Server -- Up-to-date code documentation for LLMs and AI code editors", "author": "github", "url": "https://github.com/upstash/context7", "tags": ["github"], "upvotes": 0, "downloads": 0}, {"id": "servers-8", "type": "servers", "title": "Netdata (monitoring)", "description": "Netdata: Netdata - Discovery, exploration, reporting and root cause analysis using all observability data, including metrics, logs, systems, containers, processes, and network connections", "author": "dxt.so", "url": "https://dxt.so/mcp-server/monitoring/netdata-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-9", "type": "servers", "title": "Fetch (web content)", "description": "Fetch MCP Server: mcp-server-fetch is an MCP server that empowers AI agents to fetch and process web content using methods like browser automation, OCR, HTML scraping, and document parsing. It output\u2026", "author": "dxt.so", "url": "https://dxt.so/mcp-server/search-and-data-extraction/fetch-mcp-server-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-10", "type": "servers", "title": "Daytona (code execution)", "description": "Daytona: Daytona - Fast and secure execution of your AI generated code with Daytona sandboxes", "author": "dxt.so", "url": "https://dxt.so/mcp-server/code-execution/daytona-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-11", "type": "servers", "title": "SafeLine (WAF)", "description": "SafeLine: SafeLine - SafeLine is a self-hosted WAF(Web Application Firewall) to protect your web apps from attacks and exploits.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/security/safeline-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-12", "type": "servers", "title": "MCP Toolbox for Databases", "description": "MCP Toolbox for Databases - Open source MCP server specializing in easy, fast, and secure tools for Databases. Supports AlloyDB, BigQuery, Bigtable, Cloud SQL, Dgraph, MySQ\u2026", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/mcp-toolbox-for-databases-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-13", "type": "servers", "title": "Klavis ReportGen", "description": "Klavis ReportGen - Create professional reports from a simple user query.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/workplace-and-productivity/klavis-reportgen-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-14", "type": "servers", "title": "Vizro (charts & dashboards)", "description": "Vizro: Vizro - Tools and templates to create validated and maintainable data charts and dashboards", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/vizro-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-15", "type": "servers", "title": "Lingo.dev (localisation)", "description": "Lingo.dev: Lingo.dev - Make your AI agent speak every language on the planet, using Lingo.dev Localization Engine.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/translation-services/lingo-dev-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-16", "type": "servers", "title": "LangChain MCP Adapters", "description": "langchain-mcp-adapters: The langchain\u2011mcp\u2011adapters library bridges Anthropic\u2019s Model Context Protocol (MCP) and LangChain/LangGraph. It converts MCP tools into compatible agents, connects across mult\u2026", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/langchain-mcp-adapters-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-17", "type": "servers", "title": "Tianji", "description": "Tianji - Interact with Tianji platform whatever selfhosted or cloud platform, powered by Tianji.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/tianji-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-18", "type": "servers", "title": "Exa Search", "description": "Exa: Exa - Search Engine made for AIs by Exa", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/exa-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-19", "type": "servers", "title": "Supabase", "description": "Supabase - Interact with Supabase: Create tables, query data, deploy edge functions, and more.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/supabase-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-20", "type": "servers", "title": "Perplexity", "description": "Perplexity - An MCP server that connects to Perplexity's Sonar API, enabling real-time web-wide research in conversational AI.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/perplexity-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-21", "type": "servers", "title": "Nx (monorepo)", "description": "Nx: Nx - Makes Nx's understanding of your codebase accessible to LLMs, providing insights into the codebase architecture, project relationships and runnable tasks thus allowing AI to make precis\u2026", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/nx-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-22", "type": "servers", "title": "Grafana", "description": "Grafana - Search dashboards, investigate incidents and query datasources in your Grafana instance", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/grafana-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-23", "type": "servers", "title": "MindsDB", "description": "Build AI applications that can learn and answer questions over large-scale federated data sources using a federated query engine.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/mindsdb-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-24", "type": "servers", "title": "Context7", "description": "Fetches up-to-date documentation and code examples for LLMs and AI code editors directly from the source.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/coding-agents/context7-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-25", "type": "servers", "title": "GPT Researcher", "description": "Conducts in-depth web and local research on any topic, generating comprehensive reports with citations.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/search-and-data-extraction/gpt-researcher-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-26", "type": "servers", "title": "GitHub MCP", "description": "GitHub: Enables advanced automation and interaction capabilities with GitHub APIs for developers and tools using the Model Context Protocol.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/coding-agents/github-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-27", "type": "servers", "title": "Task Master", "description": "Streamline AI-driven development workflows by automating task management with Claude.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/coding-agents/task-master-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-28", "type": "servers", "title": "Playwright MCP", "description": "Playwright: Automates browser interactions for Large Language Models (LLMs) using Playwright.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/browser-automation/playwright-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-29", "type": "servers", "title": "Gemini Fullstack LangGraph", "description": "Builds fullstack AI agents leveraging Google Gemini models and LangGraph for advanced web research and conversational capabilities.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/coding-agents/gemini-fullstack-langgraph-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-30", "type": "servers", "title": "Graphiti (knowledge graphs)", "description": "Graphiti: Builds and queries temporally-aware knowledge graphs tailored for AI agents operating in dynamic environments.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/graphiti-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-31", "type": "servers", "title": "FastMCP", "description": "Facilitates the creation of Model Context Protocol (MCP) servers with a Pythonic interface.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/fastmcp-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-32", "type": "servers", "title": "Browser MCP (UI-TARS)", "description": "Browser MCP: Browser MCP (by UI-TARS) - A fast, lightweight MCP server that empowers LLMs with browser automation via Puppeteer\u2019s structured accessibility data, featuring optional vision mode for com\u2026", "author": "dxt.so", "url": "https://dxt.so/mcp-server/browser-automation/browser-mcp-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-33", "type": "servers", "title": "LLMware (RAG)", "description": "Llmware: Provides a unified framework for building enterprise Retrieval-Augmented Generation (RAG) pipelines with small, specialized models.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/llmware-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-34", "type": "servers", "title": "Skyvern (browser automation)", "description": "Skyvern: Automates browser-based workflows using LLMs and computer vision for robust and adaptable web interactions.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/browser-automation/skyvern-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-35", "type": "servers", "title": "Blender MCP", "description": "Blender Model Context Protocol: Connects Blender to Claude AI, enabling prompt-assisted 3D modeling, scene creation, and manipulation.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/blender-model-context-protocol-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-36", "type": "servers", "title": "Trigger.dev", "description": "Facilitates building and deploying fully-managed AI agents and long-running workflows with built-in durability and observability.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/developer-tools/trigger-dev-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "servers-37", "type": "servers", "title": "Archon (agent builder)", "description": "Archon: Autonomously builds, refines, and optimizes other AI agents using an advanced agentic coding workflow and framework knowledge base.", "author": "dxt.so", "url": "https://dxt.so/mcp-server/coding-agents/archon-mcp", "tags": ["dxt.so"], "upvotes": 0, "downloads": 0}, {"id": "skills-0", "type": "skills", "title": "Dispatching Parallel Agents", "description": "Use when facing 3+ independent failures that can be investigated without shared state or dependencies - dispatches multiple Claude agents to investigate and fix independe\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/dispatching-parallel-agents-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-1", "type": "skills", "title": "Executing Plans", "description": "Use when partner provides a complete implementation plan to execute in controlled batches with review checkpoints - loads plan, reviews critically, executes tasks in batches, reports\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/executing-plans-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-2", "type": "skills", "title": "Finishing a Development Branch", "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work - guides completion of development work by presenting structured\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/finishing-a-development-branch-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-3", "type": "skills", "title": "Sharing Skills", "description": "Use when you've developed a broadly useful skill and want to contribute it upstream via pull request - guides process of branching, committing, pushing, and creating PR to contri\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/sharing-skills-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-4", "type": "skills", "title": "Subagent Driven Development", "description": "Subagent-Driven Development: Use when executing implementation plans with independent tasks in the current session - dispatches fresh subagent for each task with code review between tasks, enabling f\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/subagent-driven-development-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-5", "type": "skills", "title": "Using Git Worktrees", "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - creates isolated git worktrees with smart directory selectio\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/using-git-worktrees-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-6", "type": "skills", "title": "Verification Before Completion", "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before ma\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/verification-before-completion-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-7", "type": "skills", "title": "Writing Plans", "description": "Use when design is complete and you need detailed implementation tasks for engineers with zero codebase context - creates comprehensive implementation plans with exact file paths, comp\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/writing-plans-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-8", "type": "skills", "title": "Git Pushing", "description": "git-pushing: Stage, commit, and push git changes with conventional commit messages. Use when user wants to commit and push changes, mentions pushing to remote, or asks to save and push their work. Al\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/git-pushing-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-9", "type": "skills", "title": "Review Implementing", "description": "review-implementing: Process and implement code review feedback systematically. Use when user provides reviewer comments, PR feedback, code review notes, or asks to implement suggestions from reviews\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/review-implementing-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-10", "type": "skills", "title": "Using Tmux for Interactive Commands", "description": "using-tmux-for-interactive-commands: Use when you need to run interactive CLI tools (vim, git rebase -i, Python REPL, etc.) that require real-time input/output - provides tmux-based approach for cont\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/using-tmux-for-interactive-commands-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-11", "type": "skills", "title": "AWS CDK Development", "description": "aws-cdk-development: This skill provides AWS CDK best practices, workflows, and patterns for building cloud infrastructure. Use this skill when working with AWS CDK constructs, stacks, or infrastruct\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/aws-cdk-development-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-12", "type": "skills", "title": "Move Code Quality", "description": "move-code-quality: Analyzes Move language packages against the official Move Book Code Quality Checklist. Use this skill when reviewing Move code, checking Move 2024 Edition compliance, or analyzing\u2026", "author": "Core Development & Workflow", "url": "https://agentskills.so/agent-skills/core-development-workflow/move-code-quality-agent-skill", "tags": ["Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-13", "type": "skills", "title": "DOCX Document Handler", "description": "Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. When Claude needs to work with\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/docx-document-handler-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-14", "type": "skills", "title": "PDF Handler", "description": "Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. When Claude needs to fill in a PDF form or prog\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/pdf-handler-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-15", "type": "skills", "title": "PPTX Presentation Handler", "description": "Presentation creation, editing, and analysis. When Claude needs to work with presentations (.pptx files) for: (1) Creating new presentations, (2) Modifying or editing conte\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/pptx-presentation-handler-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-16", "type": "skills", "title": "XLSX Spreadsheet Handler", "description": "Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. When Claude needs to work with spreadsheet\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/xlsx-spreadsheet-handler-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-17", "type": "skills", "title": "Invoice Organizer", "description": "invoice-organizer: Automatically organizes invoices and receipts for tax preparation by reading messy files, extracting key information, renaming them consistently, and sorting them into logical fold\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/invoice-organizer-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-18", "type": "skills", "title": "File Organizer", "description": "file-organizer: Intelligently organizes your files and folders across your computer by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks. Reduces c\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/file-organizer-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-19", "type": "skills", "title": "Article Extractor", "description": "article-extractor: Extract clean article content from URLs (blog posts, articles, tutorials) and save as readable text. Use when user wants to download, extract, or save an article/blog post from a U\u2026", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/article-extractor-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-20", "type": "skills", "title": "Markdown to EPUB Converter", "description": "markdown-to-epub-converter: Convert markdown documents and chat summaries into formatted EPUB ebook files that can be read on any device or uploaded to Kindle.", "author": "Document & File Processing", "url": "https://agentskills.so/agent-skills/document-file-processing/markdown-to-epub-converter-agent-skill", "tags": ["Document & File Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-21", "type": "skills", "title": "Web App Testing", "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/web-app-testing-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-22", "type": "skills", "title": "Test Driven Development", "description": "Test-Driven Development: Use when implementing any feature or bugfix, before writing implementation code - write the test first, watch it fail, write minimal code to pass; ensures tests actually veri\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/test-driven-development-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-23", "type": "skills", "title": "Condition Based Waiting", "description": "Condition-Based Waiting: Use when tests have race conditions, timing dependencies, or inconsistent pass/fail behavior - replaces arbitrary timeouts with condition polling to wait for actual state cha\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/condition-based-waiting-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-24", "type": "skills", "title": "Requesting Code Review", "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements - dispatches superpowers:code-reviewer subagent to review implement\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/requesting-code-review-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-25", "type": "skills", "title": "Testing Anti-Patterns", "description": "Use when writing or changing tests, adding mocks, or tempted to add test-only methods to production code - prevents testing mock behavior, production pollution with test-only m\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/testing-anti-patterns-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-26", "type": "skills", "title": "FFUF Web Fuzzing", "description": "ffuf-web-fuzzing: Expert guidance for ffuf web fuzzing during penetration testing, including authenticated fuzzing with raw requests, auto-calibration, and result analysis", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/ffuf-web-fuzzing-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-27", "type": "skills", "title": "Test Fixing", "description": "test-fixing: Run tests and systematically fix all failing tests using smart error grouping. Use when user asks to fix failing tests, mentions test failures, runs test suite and failures occur, or req\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/test-fixing-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-28", "type": "skills", "title": "PICT Test Designer", "description": "pict-test-designer: Design comprehensive test cases using PICT (Pairwise Independent Combinatorial Testing) for any piece of requirements or code. Analyzes inputs, generates PICT models with paramete\u2026", "author": "Testing & QA", "url": "https://agentskills.so/agent-skills/testing-quality-assurance/pict-test-designer-agent-skill", "tags": ["Testing & QA"], "upvotes": 0, "downloads": 0}, {"id": "skills-29", "type": "skills", "title": "Dask", "description": "dask: Parallel/distributed computing. Scale pandas/NumPy beyond memory, parallel DataFrames/Arrays, multi-file processing, task graphs, for larger-than-RAM datasets and parallel workflows.", "author": "Core Libraries & Frameworks", "url": "https://agentskills.so/agent-skills/core-libraries-frameworks/dask-agent-skill", "tags": ["Core Libraries & Frameworks"], "upvotes": 0, "downloads": 0}, {"id": "skills-30", "type": "skills", "title": "Polars", "description": "polars: Fast DataFrame library (Apache Arrow). Select, filter, group_by, joins, lazy evaluation, CSV/Parquet I/O, expression API, for high-performance data analysis workflows.", "author": "Core Libraries & Frameworks", "url": "https://agentskills.so/agent-skills/core-libraries-frameworks/polars-agent-skill", "tags": ["Core Libraries & Frameworks"], "upvotes": 0, "downloads": 0}, {"id": "skills-31", "type": "skills", "title": "PyTorch Lightning", "description": "pytorch-lightning: Deep learning framework (PyTorch Lightning). Organize PyTorch code into LightningModules, configure Trainers for multi-GPU/TPU, implement data pipelines, callbacks, logging (W&B, T\u2026", "author": "Core Libraries & Frameworks", "url": "https://agentskills.so/agent-skills/core-libraries-frameworks/pytorch-lightning-agent-skill", "tags": ["Core Libraries & Frameworks"], "upvotes": 0, "downloads": 0}, {"id": "skills-32", "type": "skills", "title": "Torch Geometric", "description": "torch-geometric: Graph Neural Networks (PyG). Node/graph classification, link prediction, GCN, GAT, GraphSAGE, heterogeneous graphs, molecular property prediction, for geometric deep learning.", "author": "Core Libraries & Frameworks", "url": "https://agentskills.so/agent-skills/core-libraries-frameworks/torch-geometric-agent-skill", "tags": ["Core Libraries & Frameworks"], "upvotes": 0, "downloads": 0}, {"id": "skills-33", "type": "skills", "title": "Transformers", "description": "transformers: Work with state-of-the-art machine learning models for NLP, computer vision, audio, and multimodal tasks using HuggingFace Transformers. This skill should be used when fine-tuning pre-t\u2026", "author": "Core Libraries & Frameworks", "url": "https://agentskills.so/agent-skills/core-libraries-frameworks/transformers-agent-skill", "tags": ["Core Libraries & Frameworks"], "upvotes": 0, "downloads": 0}, {"id": "skills-34", "type": "skills", "title": "Zarr Python", "description": "zarr-python: Chunked N-D arrays for cloud storage. Compressed arrays, parallel I/O, S3/GCS integration, NumPy/Dask/Xarray compatible, for large-scale scientific computing pipelines.", "author": "Core Libraries & Frameworks", "url": "https://agentskills.so/agent-skills/core-libraries-frameworks/zarr-python-agent-skill", "tags": ["Core Libraries & Frameworks"], "upvotes": 0, "downloads": 0}, {"id": "skills-35", "type": "skills", "title": "Matplotlib", "description": "matplotlib: Foundational plotting library. Create line plots, scatter, bar, histograms, heatmaps, 3D, subplots, export PNG/PDF/SVG, for scientific visualization and publication figures.", "author": "Data Analysis & Visualization", "url": "https://agentskills.so/agent-skills/data-analysis-visualization/matplotlib-agent-skill", "tags": ["Data Analysis & Visualization"], "upvotes": 0, "downloads": 0}, {"id": "skills-36", "type": "skills", "title": "Seaborn", "description": "seaborn: Statistical visualization. Scatter, box, violin, heatmaps, pair plots, regression, correlation matrices, KDE, faceted plots, for exploratory analysis and publication figures.", "author": "Data Analysis & Visualization", "url": "https://agentskills.so/agent-skills/data-analysis-visualization/seaborn-agent-skill", "tags": ["Data Analysis & Visualization"], "upvotes": 0, "downloads": 0}, {"id": "skills-37", "type": "skills", "title": "Exploratory Data Analysis", "description": "exploratory-data-analysis: EDA toolkit. Analyze CSV/Excel/JSON/Parquet files, statistical summaries, distributions, correlations, outliers, missing data, visualizations, markdown reports, for data pr\u2026", "author": "Data Analysis & Visualization", "url": "https://agentskills.so/agent-skills/data-analysis-visualization/exploratory-data-analysis-agent-skill", "tags": ["Data Analysis & Visualization"], "upvotes": 0, "downloads": 0}, {"id": "skills-38", "type": "skills", "title": "Scientific Visualization", "description": "scientific-visualization: Create publication figures with matplotlib/seaborn/plotly. Multi-panel layouts, error bars, significance markers, colorblind-safe, export PDF/EPS/TIFF, for journal-ready sci\u2026", "author": "Data Analysis & Visualization", "url": "https://agentskills.so/agent-skills/data-analysis-visualization/scientific-visualization-agent-skill", "tags": ["Data Analysis & Visualization"], "upvotes": 0, "downloads": 0}, {"id": "skills-39", "type": "skills", "title": "CSV Data Summarizer", "description": "csv-data-summarizer: Analyzes CSV files, generates summary stats, and plots quick visualizations using Python and pandas.", "author": "Data Analysis & Visualization", "url": "https://agentskills.so/agent-skills/data-analysis-visualization/csv-data-summarizer-agent-skill", "tags": ["Data Analysis & Visualization"], "upvotes": 0, "downloads": 0}, {"id": "skills-40", "type": "skills", "title": "Skill Creator", "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with speciali\u2026", "author": "Skill Creation & Management", "url": "https://agentskills.so/agent-skills/skill-creation-management/skill-creator-agent-skill", "tags": ["Skill Creation & Management"], "upvotes": 0, "downloads": 0}, {"id": "skills-41", "type": "skills", "title": "Theme Factory", "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply t\u2026", "author": "Skill Creation & Management", "url": "https://agentskills.so/agent-skills/skill-creation-management/theme-factory-agent-skill", "tags": ["Skill Creation & Management"], "upvotes": 0, "downloads": 0}, {"id": "skills-42", "type": "skills", "title": "Testing Skills with Subagents", "description": "Use when creating or editing skills, before deployment, to verify they work under pressure and resist rationalization - applies RED-GREEN-REFACTOR cycle to process docu\u2026", "author": "Skill Creation & Management", "url": "https://agentskills.so/agent-skills/skill-creation-management/testing-skills-with-subagents-agent-skill", "tags": ["Skill Creation & Management"], "upvotes": 0, "downloads": 0}, {"id": "skills-43", "type": "skills", "title": "Writing Skills", "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment - applies TDD to process documentation by testing with subagents before writing, iter\u2026", "author": "Skill Creation & Management", "url": "https://agentskills.so/agent-skills/skill-creation-management/writing-skills-agent-skill", "tags": ["Skill Creation & Management"], "upvotes": 0, "downloads": 0}, {"id": "skills-44", "type": "skills", "title": "Skill Customizer", "description": "skill-customizer: Customize existing skills through iterative improvement based on user feedback and preferences. Use when users want to personalize a skill to match their specific workflow, output p\u2026", "author": "Skill Creation & Management", "url": "https://agentskills.so/agent-skills/skill-creation-management/skill-customizer-agent-skill", "tags": ["Skill Creation & Management"], "upvotes": 0, "downloads": 0}, {"id": "skills-45", "type": "skills", "title": "Slack GIF Creator", "description": "Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives. This skill applies when users request animated GIF\u2026", "author": "Image & Video Processing", "url": "https://agentskills.so/agent-skills/image-video-processing/slack-gif-creator-agent-skill", "tags": ["Image & Video Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-46", "type": "skills", "title": "Video Downloader", "description": "video-downloader: Downloads videos from YouTube and other platforms for offline viewing, editing, or archival. Handles various formats and quality options.", "author": "Image & Video Processing", "url": "https://agentskills.so/agent-skills/image-video-processing/video-downloader-agent-skill", "tags": ["Image & Video Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-47", "type": "skills", "title": "Image Enhancer", "description": "image-enhancer: Improves the quality of images, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media\u2026", "author": "Image & Video Processing", "url": "https://agentskills.so/agent-skills/image-video-processing/image-enhancer-agent-skill", "tags": ["Image & Video Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-48", "type": "skills", "title": "YouTube Transcript", "description": "youtube-transcript: Download YouTube video transcripts when user provides a YouTube URL or asks to download/get/fetch a transcript from YouTube. Also use when user wants to transcribe or get captions\u2026", "author": "Image & Video Processing", "url": "https://agentskills.so/agent-skills/image-video-processing/youtube-transcript-agent-skill", "tags": ["Image & Video Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-49", "type": "skills", "title": "Brand Guidelines", "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style\u2026", "author": "Agent & Skill Development", "url": "https://agentskills.so/agent-skills/agent-skill-development/brand-guidelines-agent-skill", "tags": ["Agent & Skill Development"], "upvotes": 0, "downloads": 0}, {"id": "skills-50", "type": "skills", "title": "Artifacts Builder", "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts r\u2026", "author": "Agent & Skill Development", "url": "https://agentskills.so/agent-skills/agent-skill-development/artifacts-builder-agent-skill", "tags": ["Agent & Skill Development"], "upvotes": 0, "downloads": 0}, {"id": "skills-51", "type": "skills", "title": "MCP Builder", "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to int\u2026", "author": "Agent & Skill Development", "url": "https://agentskills.so/agent-skills/agent-skill-development/mcp-builder-agent-skill", "tags": ["Agent & Skill Development"], "upvotes": 0, "downloads": 0}, {"id": "skills-52", "type": "skills", "title": "Ship Learn Next", "description": "ship-learn-next: Transform learning content (like YouTube transcripts, articles, tutorials) into actionable implementation plans using the Ship-Learn-Next framework. Use when user wants to turn advic\u2026", "author": "Agent & Skill Development", "url": "https://agentskills.so/agent-skills/agent-skill-development/ship-learn-next-agent-skill", "tags": ["Agent & Skill Development"], "upvotes": 0, "downloads": 0}, {"id": "skills-53", "type": "skills", "title": "Using Superpowers", "description": "Use when starting any conversation - establishes mandatory workflows for finding and using skills, including using Read tool before announcing usage, following brainstorming before\u2026", "author": "Core Agent Behavior & Workflow", "url": "https://agentskills.so/agent-skills/core-agent-behavior-workflow/using-superpowers-agent-skill", "tags": ["Core Agent Behavior & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-54", "type": "skills", "title": "Context Initialization", "description": "context-initialization: Always Auto-invoked skill that creates/updates workspace AGENTS.md to instruct the agent to always search for existing skills before attempting any scientific task.", "author": "Core Agent Behavior & Workflow", "url": "https://agentskills.so/agent-skills/core-agent-behavior-workflow/context-initialization-agent-skill", "tags": ["Core Agent Behavior & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-55", "type": "skills", "title": "Save Thread", "description": "Save complete conversation as checkpoint. Only when user explicitly requests (", "author": "Core Agent Behavior & Workflow", "url": "https://agentskills.so/agent-skills/core-agent-behavior-workflow/save-thread-agent-skill", "tags": ["Core Agent Behavior & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-56", "type": "skills", "title": "Search Memory", "description": "Search memory store when past insights would improve response. Recognize when user", "author": "Core Agent Behavior & Workflow", "url": "https://agentskills.so/agent-skills/core-agent-behavior-workflow/search-memory-agent-skill", "tags": ["Core Agent Behavior & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-57", "type": "skills", "title": "SkillSync", "description": "Sync skills from Git repositories to local AI coding tools (Gemini CLI / Claude Code / Codex CLI ... )", "author": "Agent Skills (GitHub)", "url": "https://github.com/AlfonsSkills/SkillSync", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-58", "type": "skills", "title": "MATLAB Agent Skills", "description": "A collection of Agent Skills for MATLAB development. Skills are specialized instruction sets that extend a coding agent's capabilities for specific tasks, automatically activating when needed.", "author": "Agent Skills (GitHub)", "url": "https://github.com/matlab/skills", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-59", "type": "skills", "title": "structure-first", "description": "A structure-first agent skill for readable, composable code.", "author": "Agent Skills (GitHub)", "url": "https://github.com/perhapsspy/structure-first", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-60", "type": "skills", "title": "agent-skills-guide", "description": "Guide for creating agent skill files, with examples, templates, and best practices for building custom agent capabilities", "author": "Agent Skills (GitHub)", "url": "https://github.com/zebbern/agent-skills-guide", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-61", "type": "skills", "title": "ask (skill package manager)", "description": "The most powerful Package Manager for Agents Skills: search, query and install/uninstall in seconds!", "author": "Agent Skills (GitHub)", "url": "https://github.com/yeasy/ask", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-62", "type": "skills", "title": "context7-auto-research", "description": "Auto-research skill for Context7 - Automatically fetches up-to-date documentation when users ask about libraries and frameworks", "author": "Agent Skills (GitHub)", "url": "https://github.com/BenedictKing/context7-auto-research", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-63", "type": "skills", "title": "MCP Bundler Marketplace", "description": "agent skills marketplace for mcp bundler(can be used with other ai tools with support of agent skills markeplaces). some skills are mine, also borrowed skills(credited to authors)", "author": "Agent Skills (GitHub)", "url": "https://github.com/eugenepyvovarov/mcpbundler-agent-skills-marketplace", "tags": ["Agent Skills (GitHub)"], "upvotes": 0, "downloads": 0}, {"id": "skills-64", "type": "skills", "title": "Remotion Best Practices", "description": "Programmatic video creation with React using the Remotion framework \u2014 motion graphics, animations, and video exports.", "author": "skills.sh", "url": "https://skills.sh/trending/remotion-dev", "tags": ["skills.sh", "Core Development & Workflow"], "upvotes": 0, "downloads": 0}, {"id": "skills-65", "type": "skills", "title": "Mastra AI Framework", "description": "Official a16z-backed TypeScript agent framework for building AI workflows, tools, and multi-agent pipelines.", "author": "skills.sh", "url": "https://skills.sh/trending/mastra-ai", "tags": ["skills.sh", "Agent & Skill Development"], "upvotes": 0, "downloads": 0}, {"id": "skills-66", "type": "skills", "title": "Content Repurposing", "description": "Repurpose content across multiple channels and formats \u2014 from blog posts to social, newsletters, and more.", "author": "skills.sh", "url": "https://skills.sh/trending/inference-sh-4", "tags": ["skills.sh", "Language & Content Generation"], "upvotes": 0, "downloads": 0}, {"id": "skills-67", "type": "skills", "title": "AI Avatar Video", "description": "Generate talking avatar videos from text or audio using AI \u2014 ideal for tutorials, explainers, and marketing.", "author": "skills.sh", "url": "https://skills.sh/trending/inference-sh-4", "tags": ["skills.sh", "Image & Video Processing"], "upvotes": 0, "downloads": 0}, {"id": "skills-68", "type": "skills", "title": "AI Podcast Creation", "description": "Full podcast production workflow with AI \u2014 script, voice synthesis, intro/outro, and audio export.", "author": "skills.sh", "url": "https://skills.sh/trending/inference-sh-4", "tags": ["skills.sh", "Language & Content Generation"], "upvotes": 0, "downloads": 0}, {"id": "skills-69", "type": "skills", "title": "AI Marketing Videos", "description": "Create marketing and promo videos with AI \u2014 voiceover, captions, scenes, and export-ready output.", "author": "skills.sh", "url": "https://skills.sh/trending/inference-sh-4", "tags": ["skills.sh", "Image & Video Processing"], "upvotes": 0, "downloads": 0}, {"id": "plugins-0", "type": "plugins", "title": "agent-sdk-dev", "description": "A comprehensive plugin for creating and verifying Claude Agent SDK applications in Python and TypeScript. The Agent SDK Development Plugin streamlines the entire lifecycle of building Agent SDK appli\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/agent-sdk-dev", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-1", "type": "plugins", "title": "claude-opus-4-5-migration", "description": "Migrate your code and prompts from Sonnet 4.x and Opus 4.1 to Opus 4.5. This skill updates your code and prompts to be compatible with Opus 4.5. It automates the migration process, handling model str\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/claude-opus-4-5-migration", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-2", "type": "plugins", "title": "code-review", "description": "Automated code review for pull requests using multiple specialized agents with confidence-based scoring to filter false positives. The Code Review Plugin automates pull request review by launching mu\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/code-review", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-3", "type": "plugins", "title": "commit-commands", "description": "Streamline your git workflow with simple commands for committing, pushing, and creating pull requests. The Commit Commands Plugin automates common git operations, reducing context switching and manua\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/commit-commands", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-4", "type": "plugins", "title": "explanatory-output-style", "description": "This plugin recreates the deprecated Explanatory output style as a SessionStart hook. WARNING: Do not install this plugin unless you are fine with incurring the token", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/explanatory-output-style", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-5", "type": "plugins", "title": "feature-dev", "description": "A comprehensive, structured workflow for feature development with specialized agents for codebase exploration, architecture design, and quality review. The Feature Development Plugin provides a syste\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/feature-dev", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-6", "type": "plugins", "title": "frontend-design", "description": "Generates distinctive, production-grade frontend interfaces that avoid generic AI aesthetics. Claude automatically uses this skill for frontend work. Creates production-ready code with: - Bold aesthe\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-7", "type": "plugins", "title": "hookify", "description": "Easily create custom hooks to prevent unwanted behaviors by analyzing conversation patterns or from explicit instructions. The hookify plugin makes it simple to create hooks without editing complex `\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/hookify", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-8", "type": "plugins", "title": "learning-output-style", "description": "This plugin combines the unshipped Learning output style with explanatory functionality as a SessionStart hook. **Note:** This plugin differs from the original unshipped Learning output style by also\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/learning-output-style", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-9", "type": "plugins", "title": "plugin-dev", "description": "A comprehensive toolkit for developing Claude Code plugins with expert guidance on hooks, MCP integration, plugin structure, and marketplace publishing. The plugin-dev toolkit provides seven speciali\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/plugin-dev", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-10", "type": "plugins", "title": "pr-review-toolkit", "description": "A comprehensive collection of specialized agents for thorough pull request review, covering code comments, test coverage, error handling, type design, code quality, and code simplification. This plug\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/pr-review-toolkit", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-11", "type": "plugins", "title": "ralph-wiggum", "description": "Implementation of the Ralph Wiggum technique for iterative, self-referential AI development loops in Claude Code. Ralph is a development methodology based on continuous AI agent loops. As Geoffrey Hu\u2026", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/ralph-wiggum", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-12", "type": "plugins", "title": "security-guidance", "description": "Security reminder hook that warns about potential security issues when editing files, including command injection, XSS, and unsafe code patterns", "author": "claude-code", "url": "https://github.com/anthropics/claude-code/tree/main/plugins/security-guidance", "tags": ["claude-code"], "upvotes": 0, "downloads": 0}, {"id": "plugins-13", "type": "plugins", "title": "Embedbase", "description": "A dead-simple API to build LLM-powered apps", "author": "chatgpt-plugins", "url": "https://github.com/different-ai/embedbase", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-14", "type": "plugins", "title": "LLM Code Interpreter (E2B)", "description": "[DEPRECATED] Powered by AI Playgrounds by E2B. Code interpreter on steroids for ChatGPT. Run any language, any terminal process, use filesystem freely. All with access to the internet.", "author": "chatgpt-plugins", "url": "https://github.com/e2b-dev/llm-code-interpreter", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-15", "type": "plugins", "title": "CodeSherpa", "description": "A code interpreter and ChatGPT plugin.", "author": "chatgpt-plugins", "url": "https://github.com/iamgreggarcia/codesherpa", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-16", "type": "plugins", "title": "LeanDojo ChatGPT (theorem proving)", "description": "ChatGPT plugin for theorem proving in Lean", "author": "chatgpt-plugins", "url": "https://github.com/lean-dojo/LeanDojoChatGPT", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-17", "type": "plugins", "title": "datasette-chatgpt-plugin", "description": "A Datasette plugin that turns a Datasette instance into a ChatGPT plugin", "author": "chatgpt-plugins", "url": "https://github.com/simonw/datasette-chatgpt-plugin", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-18", "type": "plugins", "title": "Dangermode (IPython/Jupyter)", "description": "Execute IPython & Jupyter from the comforts of chat.openai.com", "author": "chatgpt-plugins", "url": "https://github.com/rgbkrk/dangermode", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-19", "type": "plugins", "title": "Pandora (files + commands)", "description": "ChatGPT Coding Unleashed! Pandora gives ChatGPT the ability to read and write files and run commands on your machine.", "author": "chatgpt-plugins", "url": "https://github.com/dave1010/pandora", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "plugins-20", "type": "plugins", "title": "EthGPT (Ethereum/EVM)", "description": "ChatGPT Plugin for Ethereum and EVM dApp / smart contract functionalities", "author": "chatgpt-plugins", "url": "https://github.com/xinbenlv/ethgpt", "tags": ["chatgpt-plugins"], "upvotes": 0, "downloads": 0}, {"id": "tools-0", "type": "tools", "title": "GitHub Copilot", "description": "AI tool offers real-time code suggestions and contextual assistance.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/copilot", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-1", "type": "tools", "title": "Tabnine", "description": "Unlock rapid, secure coding with AI-driven personalized suggestions across IDEs.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/tabnine", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-2", "type": "tools", "title": "Qodo (code review + tests)", "description": "Automates code reviews, test generation, and quality assurance.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/qodo", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-3", "type": "tools", "title": "Windsurf", "description": "Streamline coding with predictive AI, deployment, and integration.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/windsurf", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-4", "type": "tools", "title": "AI2SQL", "description": "Transforms natural language into SQL queries effortlessly.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/ai2sql", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-5", "type": "tools", "title": "OSSInsight", "description": "Unleash GitHub data insights with AI-powered SQL and real-time analytics.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/oss-insight", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-6", "type": "tools", "title": "Browse AI (web scraping)", "description": "Effortlessly extract and monitor web data without coding, boosting productivity and insights.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/browse-ai", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-7", "type": "tools", "title": "CodeRabbit", "description": "Supercharge your entire team with AI-driven contextual feedback on the Pull requests. CodeRabbit provides instant PR summaries, intelligent code walkthroughs, and 1-click commit suggestions. It avoid\u2026", "author": "theresanaiforthat", "url": "https://theresanaiforthat.com/ai/coderabbit/", "tags": ["theresanaiforthat"], "upvotes": 0, "downloads": 0}, {"id": "tools-8", "type": "tools", "title": "Akkio (no-code ML)", "description": "Transform data into predictive power effortlessly, no coding needed.", "author": "futurepedia", "url": "https://www.futurepedia.io/tool/akkio", "tags": ["futurepedia"], "upvotes": 0, "downloads": 0}, {"id": "tools-9", "type": "tools", "title": "Heroku MCP Server", "description": "Official Salesforce/Heroku MCP server for managing apps, dynos, add-ons, and deployments via natural language.", "author": "npm", "url": "https://www.npmjs.com/package/@heroku/mcp-server", "tags": ["npm"], "upvotes": 0, "downloads": 0}, {"id": "tools-10", "type": "tools", "title": "Apify Actors MCP", "description": "Run 4,000+ Apify web scrapers and automation Actors directly from your AI agent via MCP.", "author": "npm", "url": "https://www.npmjs.com/package/@apify/actors-mcp-server", "tags": ["npm"], "upvotes": 0, "downloads": 0}, {"id": "tools-11", "type": "tools", "title": "Dynatrace MCP", "description": "AI-powered observability \u2014 query Dynatrace metrics, problems, and traces via natural language MCP interface.", "author": "npm", "url": "https://www.npmjs.com/package/@dynatrace-oss/dynatrace-mcp-server", "tags": ["npm"], "upvotes": 0, "downloads": 0}, {"id": "tools-12", "type": "tools", "title": "Datadog MCP", "description": "Access Datadog metrics, monitors, dashboards, and incidents directly from AI agents via MCP.", "author": "npm", "url": "https://www.npmjs.com/package/@winor30/mcp-server-datadog", "tags": ["npm"], "upvotes": 0, "downloads": 0}, {"id": "models-0", "type": "models", "title": "MiniMax-M2.5", "description": "MiniMax-M2.5 is a SOTA large language model designed for real-world productivity. Run MiniMax M2.5 with API", "author": "openrouter", "url": "https://openrouter.ai/minimax/minimax-m2.5", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-1", "type": "models", "title": "Kimi K2.5", "description": "Kimi K2.5 is Moonshot AI's native multimodal model, delivering state-of-the-art visual coding capability and a self-directed agent swarm paradigm. Run Kimi K2.5 with API", "author": "openrouter", "url": "https://openrouter.ai/moonshotai/kimi-k2.5", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-2", "type": "models", "title": "GLM-5 (Z.ai)", "description": "GLM-5 is Z.ai\u2019s flagship open-source foundation model engineered for complex systems design and long-horizon agent workflows. Run GLM 5 with API", "author": "openrouter", "url": "https://openrouter.ai/z-ai/glm-5", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-3", "type": "models", "title": "Gemini 3 Flash Preview", "description": "Gemini 3 Flash Preview is a high speed, high value thinking model designed for agentic workflows, multi turn chat, and coding assistance. It delivers near Pro level reasoning and tool use performance\u2026", "author": "openrouter", "url": "https://openrouter.ai/google/gemini-3-flash-preview", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-4", "type": "models", "title": "DeepSeek-V3.2", "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance. Run DeepSeek V3.2 with API", "author": "openrouter", "url": "https://openrouter.ai/deepseek/deepseek-v3.2", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-5", "type": "models", "title": "Claude Sonnet 4.5", "description": "Claude Sonnet 4.5 is Anthropic\u2019s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. Run Claude Sonnet 4.5 with API", "author": "openrouter", "url": "https://openrouter.ai/anthropic/claude-sonnet-4.5", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-6", "type": "models", "title": "Claude Opus 4.6", "description": "Opus 4.6 is Anthropic\u2019s strongest model for coding and long-running professional tasks. Run Claude Opus 4.6 with API", "author": "openrouter", "url": "https://openrouter.ai/anthropic/claude-opus-4.6", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-7", "type": "models", "title": "Grok 4.1 Fast", "description": "Grok 4.1 Fast is xAI's best agentic tool calling model that shines in real-world use cases like customer support and deep research. Run Grok 4.1 Fast with API", "author": "openrouter", "url": "https://openrouter.ai/x-ai/grok-4.1-fast", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-8", "type": "models", "title": "Trinity-Large-Preview (FREE)", "description": "Trinity-Large-Preview is a frontier-scale open-weight language model from Arcee, built as a 400B-parameter sparse Mixture-of-Experts with 13B active parameters per token using 4-of-256 expert routing\u2026", "author": "openrouter", "url": "https://openrouter.ai/arcee-ai/trinity-large-preview:free", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-9", "type": "models", "title": "Gemini 2.5 Flash", "description": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks. Run Gemini 2.5 Flash with API", "author": "openrouter", "url": "https://openrouter.ai/google/gemini-2.5-flash", "tags": ["openrouter"], "upvotes": 0, "downloads": 0}, {"id": "models-10", "type": "models", "title": "Llama 3.1 (Meta, 110M pulls)", "description": "Llama 3.1 is a new state-of-the-art model from Meta available in 8B, 70B and 405B parameter sizes.", "author": "ollama", "url": "https://ollama.com/library/llama3.1", "tags": ["ollama"], "upvotes": 0, "downloads": 0}, {"id": "models-11", "type": "models", "title": "DeepSeek-R1 (reasoning, 78M pulls)", "description": "DeepSeek-R1 is a family of open reasoning models with performance approaching that of leading models, such as O3 and Gemini 2.5 Pro.", "author": "ollama", "url": "https://ollama.com/library/deepseek-r1", "tags": ["ollama"], "upvotes": 0, "downloads": 0}, {"id": "models-12", "type": "models", "title": "Gemma 3 (Google, 32M pulls)", "description": "The current, most capable model that runs on a single GPU.", "author": "ollama", "url": "https://ollama.com/library/gemma3", "tags": ["ollama"], "upvotes": 0, "downloads": 0}, {"id": "models-13", "type": "models", "title": "Mistral 7B (25M pulls)", "description": "The 7B model released by Mistral AI, updated to version 0.3.", "author": "ollama", "url": "https://ollama.com/library/mistral", "tags": ["ollama"], "upvotes": 0, "downloads": 0}, {"id": "models-14", "type": "models", "title": "Qwen2.5 (Alibaba, 21M pulls)", "description": "Qwen2.5 models are pretrained on Alibaba's latest large-scale dataset, encompassing up to 18 trillion tokens. The model supports up to 128K tokens and has multilingual support.", "author": "ollama", "url": "https://ollama.com/library/qwen2.5", "tags": ["ollama"], "upvotes": 0, "downloads": 0}, {"id": "models-15", "type": "models", "title": "GLM-5 (HuggingFace, MIT)", "description": "GLM-5 open-source foundation model by Z.ai (MIT license). Supports 205K context, complex reasoning, multi-step tool use, and multilingual tasks.", "author": "huggingface", "url": "https://huggingface.co/zai-org/GLM-5", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "models-16", "type": "models", "title": "NVIDIA Personaplex 7B", "description": "NVIDIA's 7B voice/audio-to-audio model for persona-consistent speech synthesis and real-time voice conversion.", "author": "huggingface", "url": "https://huggingface.co/nvidia/personaplex-7b-v1", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "models-17", "type": "models", "title": "Mistral Voxtral-Mini-4B", "description": "Mistral's 4B real-time speech recognition model \u2014 multilingual, low-latency, released Feb 2026.", "author": "huggingface", "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "models-18", "type": "models", "title": "MiniCPM-o-4.5", "description": "OpenBMB's 9.3B any-to-any multimodal model \u2014 text, image, audio, and video understanding in one.", "author": "huggingface", "url": "https://huggingface.co/openbmb/MiniCPM-o-4_5", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "models-19", "type": "models", "title": "GLM-OCR", "description": "Z.ai's document intelligence model \u2014 1M+ downloads, handles complex OCR, tables, and structured extraction.", "author": "huggingface", "url": "https://huggingface.co/zai-org/GLM-OCR", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "recipes-0", "type": "recipes", "title": "AI Email Assistant: Gmail + ChatGPT + Slack Digests", "description": "This n8n workflow acts as an AI-powered Inbox Assistant that automatically summarizes and classifies Gmail emails, prioritizes important messages, and sends...", "author": "n8n", "url": "https://n8n.io/workflows/5446", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "recipes-1", "type": "recipes", "title": "Build Your First AI Agent", "description": "How it works This template launches your very first AI Agent \u2014an AI-powered chatbot that can do more than just talk\u2014 it can take action using tools. Think...", "author": "n8n", "url": "https://n8n.io/workflows/6270", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "recipes-2", "type": "recipes", "title": "Interactive AI Agent with Chat Interface and Multiple Tools", "description": "How it works This template is a complete, hands-on tutorial that lets you build and interact with your very first AI Agent. Think of an AI Agent as a...", "author": "n8n", "url": "https://n8n.io/workflows/5819", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "recipes-3", "type": "recipes", "title": "Talk to Your Google Sheets Using ChatGPT-5", "description": "This n8n workflow template creates an intelligent data analysis chatbot that can answer questions about data stored in Google Sheets using OpenAI's GPT-5...", "author": "n8n", "url": "https://n8n.io/workflows/7639", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "recipes-4", "type": "recipes", "title": "Generate & Auto-post AI Videos to Social Media with Veo3", "description": "Workflow Screenshot Automate video creation with Veo3 and auto-post to Instagram, TikTok via Blotato Who is this for? This template is ideal for content...", "author": "n8n", "url": "https://n8n.io/workflows/5035", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "recipes-5", "type": "recipes", "title": "Jarvis: Productivity AI Agent (Tasks, Calendar, Email, MCPs)", "description": "Who\u2019s it forThis template is designed for anyone who wants to use Telegram as a personal AI assistant hub. If you often juggle tasks, emails, calendars, and...", "author": "n8n", "url": "https://n8n.io/workflows/8500", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "recipes-6", "type": "recipes", "title": "Auto-Create TikTok Videos with AI Avatars, ElevenLabs & GPT-4", "description": "\ud83d\udca5 Viral TikTok Video Machine: Auto-Create Videos with Your AI Avatar Workflow Overview \ud83c\udfaf Who is this for?This workflow is for content creators, marketers,...", "author": "n8n", "url": "https://n8n.io/workflows/10000", "tags": ["n8n"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-0", "type": "knowledge", "title": "open_ragbench (arXiv, 3k QA pairs)", "description": "3,000+ QA pairs sourced from arXiv papers for evaluating RAG systems. Covers scientific domains with grounded answers for retrieval-augmented generation benchmarking.", "author": "huggingface", "url": "https://huggingface.co/datasets/vectara/open_ragbench", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-1", "type": "knowledge", "title": "rag-dataset-1200 (general purpose)", "description": "1,200 question-answer pairs for training and evaluating RAG pipelines across diverse general-knowledge topics.", "author": "huggingface", "url": "https://huggingface.co/datasets/neural-bridge/rag-dataset-1200", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-2", "type": "knowledge", "title": "financial-rag-embedding (NVIDIA, 7k+ QA)", "description": "7,000+ financial QA pairs from NVIDIA for training RAG embedding models on finance-domain documents, earnings calls, and reports.", "author": "huggingface", "url": "https://huggingface.co/datasets/philschmid/finanical-rag-embedding-dataset", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-3", "type": "knowledge", "title": "ragas-wikiqa", "description": "Wikipedia-based QA dataset formatted for RAGAS evaluation framework. Assess faithfulness, answer relevancy, and context precision of RAG pipelines.", "author": "huggingface", "url": "https://huggingface.co/datasets/vibrantlabsai/ragas-wikiqa", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-4", "type": "knowledge", "title": "rag-hallucination-dataset-1000", "description": "1,000 adversarial examples designed to trigger hallucinations in RAG systems. Use to stress-test retrieval-augmented generation for factual accuracy.", "author": "huggingface", "url": "https://huggingface.co/datasets/neural-bridge/rag-hallucination-dataset-1000", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-5", "type": "knowledge", "title": "STaRK (NeurIPS 2024)", "description": "NeurIPS 2024 benchmark for semi-structured knowledge graph retrieval. Covers Amazon products, biomedical data, and academic paper graphs for LLM evaluation.", "author": "huggingface", "url": "https://huggingface.co/datasets/snap-stanford/stark", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-6", "type": "knowledge", "title": "financial-knowledge-base-rag", "description": "Financial knowledge base dataset optimised for RAG pipelines. Covers investment concepts, market terminology, and structured Q&A from financial documents.", "author": "huggingface", "url": "https://huggingface.co/datasets/SmrYrl/financial-knowledge-base-rag", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-7", "type": "knowledge", "title": "Langchain-Chatchat (local KB + RAG)", "description": "Langchain-Chatchat\uff08\u539fLangchain-ChatGLM\uff09\u57fa\u4e8e Langchain \u4e0e ChatGLM, Qwen \u4e0e Llama \u7b49\u8bed\u8a00\u6a21\u578b\u7684 RAG \u4e0e Agent \u5e94\u7528 | Langchain-Chatchat (formerly langchain-ChatGLM), local knowledge based LLM (like ChatGLM, Qwen and L\u2026", "author": "github", "url": "https://github.com/chatchat-space/Langchain-Chatchat", "tags": ["github"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-8", "type": "knowledge", "title": "t2-ragbench (23k+ rows)", "description": "23,000+ row RAG benchmark with diverse documents and questions for measuring retrieval quality and answer generation across multiple domains.", "author": "huggingface", "url": "https://huggingface.co/datasets/G4KMU/t2-ragbench", "tags": ["huggingface"], "upvotes": 0, "downloads": 0}, {"id": "knowledge-9", "type": "knowledge", "title": "LlamaHub (300+ data loaders)", "description": "A library of data loaders for LLMs made by the community -- to be used with LlamaIndex and/or LangChain", "author": "github", "url": "https://github.com/run-llama/llama-hub", "tags": ["github"], "upvotes": 0, "downloads": 0}];
+    let _cacheItems = null;
+    async function loadCacheItems() {
+      if (_cacheItems) return _cacheItems;
+      _cacheItems = EXPLORE_CACHE_ITEMS;
+      return _cacheItems;
+    }
+
+    // API Functions
+    async function fetchItems(params = {}) {
+      try {
+        const queryString = new URLSearchParams(params).toString();
+        const response = await fetch(`/api/items?${queryString}`);
+        if (!response.ok) throw new Error('Failed to fetch items');
+        const data = await response.json();
+        const apiItems = Array.isArray(data) ? data : (data.items || []);
+        // Fall back to cache if API returns empty or fewer items than our curated cache
+        const cacheItems = await loadCacheItems();
+        if (apiItems.length === 0 || apiItems.length < cacheItems.length) throw new Error('use-cache');
+        // Normalise singular types from DB → plural
+        const toPlural = {server:'servers',skill:'skills',plugin:'plugins',tool:'tools',model:'models',recipe:'recipes',knowledge:'knowledge'};
+        return apiItems.map(i => ({ ...i, type: toPlural[i.type] || i.type }));
+      } catch {
+        // Fall back to local cache
+        const all = await loadCacheItems();
+        let items = all;
+        if (params.type && params.type !== 'all') {
+          items = all.filter(i => i.type === params.type);
+        }
+        if (params.q) {
+          const q = params.q.toLowerCase();
+          items = items.filter(i =>
+            (i.title || '').toLowerCase().includes(q) ||
+            (i.description || '').toLowerCase().includes(q)
+          );
+        }
+        return items;
+      }
+    }
+
+    async function fetchTypeCounts() {
+      const counts = {};
+      for (const type of TYPES) {
+        try {
+          const items = await fetchItems({ type: type.id, limit: 0 });
+          counts[type.id] = items.length || 0;
+        } catch {
+          counts[type.id] = 0;
+        }
+      }
+      return counts;
+    }
+
+    // Render Functions
+    function renderTypeCards(counts) {
+      const container = document.getElementById('typeCards');
+      const allChip = `<button class="type-chip type-chip-all active" data-type="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        All <span class="type-chip-count">${Object.values(counts).reduce((a,b)=>a+b,0)}</span>
+      </button>`;
+      container.innerHTML = allChip + TYPES.map(type => `
+        <button class="type-chip" data-type="${type.id}">
+          ${type.icon}
+          ${type.name}
+          <span class="type-chip-count">${counts[type.id] || 0}</span>
+        </button>
+      `).join('');
+
+      // Add click handlers — multi-toggle, no scroll
+      container.querySelectorAll('.type-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const type = chip.dataset.type;
+          if (type === 'all') {
+            activeTypes.clear();
+          } else {
+            if (activeTypes.has(type)) {
+              activeTypes.delete(type);
+            } else {
+              activeTypes.add(type);
+            }
+          }
+          // Update active classes
+          container.querySelectorAll('.type-chip').forEach(c => {
+            const t = c.dataset.type;
+            if (t === 'all') {
+              c.classList.toggle('active', activeTypes.size === 0);
+            } else {
+              c.classList.toggle('active', activeTypes.has(t));
+            }
+          });
+          applyFiltersAndSort();
+        });
+      });
+    }
+
+    function getFavicon(url) {
+      if (!url) return null;
+      try {
+        const domain = new URL(url).hostname;
+        return `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+      } catch { return null; }
+    }
+
+    function createItemCard(item) {
+      const favicon = getFavicon(item.url);
+      return `
+        <div class="item-card" data-id="${item.id}">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;">
+            <span class="type-badge badge-${item.type}">${item.type}</span>
+            ${favicon ? `<img src="${favicon}" alt="" style="width:36px;height:36px;border-radius:8px;object-fit:contain;flex-shrink:0;" onerror="this.style.display='none'">` : ''}
+          </div>
+          <h3 style="margin:0 0 4px;font-size:0.9rem;line-height:1.3;">${item.title || 'Untitled'}</h3>
+          ${item.description ? `<div class="item-card-description" style="margin:0 0 8px;font-size:0.75rem;">${item.description}</div>` : ''}
+          <div class="item-card-stats" style="margin-top:auto;padding-top:8px;">
+            <div class="stats-left">
+              <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:2px;"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>${item.upvotes || 0}</div>
+              <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${item.downloads || 0}</div>
+            </div>
+            <div class="item-card-actions">
+              <button class="btn-mini" onclick="event.stopPropagation();openItemModal('${item.id}')">Open</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderItems(items, container) {
+      if (!items || items.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state" style="text-align:center;padding:80px 24px;color:var(--text-dim);grid-column:1/-1;width:100%;">
+            <div style="font-size:2.5rem;margin-bottom:16px;opacity:0.3;">🦀</div>
+            <div style="font-family:var(--mono);font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:8px;letter-spacing:0.04em;">Nothing here yet</div>
+            <p style="font-size:0.82rem;font-family:var(--mono);opacity:0.5;margin-bottom:20px;">Be the first to publish something.</p>
+            <a href="/create.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:20px;border:1px solid rgba(255,92,92,0.3);background:rgba(255,92,92,0.06);color:var(--accent);font-family:var(--mono);font-size:0.75rem;text-decoration:none;transition:all 0.15s;" onmouseover="this.style.background='rgba(255,92,92,0.12)'" onmouseout="this.style.background='rgba(255,92,92,0.06)'">+ Create something →</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map(createItemCard).join('');
+
+      // Add click handlers for cards
+      container.querySelectorAll('.item-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('.btn-mini')) {
+            const id = card.dataset.id;
+            openItemModal(id);
+          }
+        });
+      });
+
+      // Add click handlers for action buttons
+      container.querySelectorAll('.fork-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          forkItem(id);
+        });
+      });
+
+      container.querySelectorAll('.download-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.id;
+          downloadItem(id);
+        });
+      });
+    }
+
+    // Filter and Sort
+
+    function setSort(sort) {
+      currentSort = sort;
+      currentPage = 0;
+      applyFiltersAndSort();
+    }
+
+    function applyFiltersAndSort() {
+      currentPage = 0;
+      // Filter
+      filteredItems = activeTypes.size === 0
+        ? [...allItems]
+        : allItems.filter(item => activeTypes.has(item.type));
+
+      // Search
+      const searchTerm = document.getElementById('globalSearch').value.toLowerCase();
+      if (searchTerm) {
+        filteredItems = filteredItems.filter(item => 
+          (item.title || '').toLowerCase().includes(searchTerm) ||
+          (item.description || '').toLowerCase().includes(searchTerm) ||
+          (item.tags || []).some(tag => tag.toLowerCase().includes(searchTerm))
+        );
+      }
+
+      // Sort
+      switch (currentSort) {
+        case 'popular':
+          filteredItems.sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
+          break;
+        case 'downloads':
+          filteredItems.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+          break;
+        case 'recent':
+        default:
+          filteredItems.sort((a, b) => (b.created || 0) - (a.created || 0));
+          break;
+      }
+
+      renderMainGrid();
+    }
+
+    function renderMainGrid() {
+      const container = document.getElementById('mainGrid');
+      const start = currentPage * ITEMS_PER_PAGE;
+      const end = start + ITEMS_PER_PAGE;
+      const pageItems = filteredItems.slice(start, end);
+
+      if (currentPage === 0) {
+        renderItems(pageItems, container);
+      } else {
+        // Append more items
+        const fragment = document.createElement('div');
+        fragment.innerHTML = pageItems.map(createItemCard).join('');
+        container.appendChild(...fragment.children);
+      }
+
+      // Show/hide load more button
+      const loadMoreContainer = document.getElementById('loadMoreContainer');
+      if (end < filteredItems.length) {
+        loadMoreContainer.style.display = 'block';
+      } else {
+        loadMoreContainer.style.display = 'none';
+      }
+    }
+
+    // Item Actions
+    function openItemModal(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+
+      const modal = document.getElementById('itemModal');
+      document.getElementById('modalBadge').innerHTML = `<span class="type-badge badge-${item.type}">${item.type}</span>`;
+      document.getElementById('modalTitle').textContent = item.title || 'Untitled';
+      
+      const metaHtml = `
+        <span style="color: var(--text-dim);">by ${item.author || 'Anonymous'}</span>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:2px;"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>${item.upvotes || 0}</div>
+        <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${item.downloads || 0}</div>
+        ${item.forkedFrom ? '<span class="type-badge badge-tools">Forked</span>' : ''}
+      `;
+      document.getElementById('modalMeta').innerHTML = metaHtml;
+      
+      document.getElementById('modalDescription').textContent = item.description || 'No description provided.';
+      
+      // README (basic markdown rendering)
+      const readmeEl = document.getElementById('modalReadme');
+      if (item.readme && item.readme.trim()) {
+        readmeEl.style.display = 'block';
+        readmeEl.innerHTML = renderMarkdown(item.readme);
+      } else {
+        readmeEl.style.display = 'none';
+      }
+      
+      // Files
+      if (item.files && item.files.length > 0) {
+        document.getElementById('modalFilesSection').style.display = 'block';
+        document.getElementById('modalFiles').innerHTML = item.files.map(f => 
+          `<div class="file-item">${f}</div>`
+        ).join('');
+      } else {
+        document.getElementById('modalFilesSection').style.display = 'none';
+      }
+
+      // Action handlers
+      document.getElementById('modalDownload').onclick = () => downloadItem(id);
+      document.getElementById('modalFork').onclick = () => forkItem(id);
+      document.getElementById('modalFavourite').onclick = () => favouriteItem(id);
+
+      // Add "Open" link if item has a URL
+      const actionsEl = document.querySelector('.modal-actions');
+      const existingOpen = actionsEl.querySelector('.modal-open-link');
+      if (existingOpen) existingOpen.remove();
+      if (item.url) {
+        const openLink = document.createElement('a');
+        openLink.href = item.url;
+        openLink.target = '_blank';
+        openLink.rel = 'noopener';
+        openLink.className = 'btn-action secondary modal-open-link';
+        openLink.textContent = 'Visit Source ↗';
+        actionsEl.prepend(openLink);
+      }
+
+      modal.classList.add('active');
+      window.location.hash = `item-${id}`;
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemModal').classList.remove('active');
+      if (window.location.hash.startsWith('#item-')) {
+        history.pushState('', document.title, window.location.pathname);
+      }
+    }
+
+    function renderMarkdown(md) {
+      // Very basic markdown rendering
+      return md
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+        .replace(/\*(.*)\*/gim, '<em>$1</em>')
+        .replace(/`([^`]+)`/gim, '<code>$1</code>')
+        .replace(/\n/gim, '<br>');
+    }
+
+    function downloadItem(id) {
+      console.log('Download item:', id);
+      alert(`Download functionality for item ${id} would be implemented here.`);
+    }
+
+    function forkItem(id) {
+      console.log('Fork item:', id);
+      alert(`Fork functionality for item ${id} would be implemented here.`);
+    }
+
+    function favouriteItem(id) {
+      console.log('Favourite item:', id);
+      alert(`Favourite functionality for item ${id} would be implemented here.`);
+    }
+
+    // Initialize
+    async function init() {
+      // Fetch real data from API
+      const fetchedItems = await fetchItems();
+      
+      allItems = fetchedItems;
+
+      filteredItems = [...allItems];
+
+      // Fetch and render type counts
+      const counts = {};
+      TYPES.forEach(type => {
+        counts[type.id] = allItems.filter(item => item.type === type.id).length;
+      });
+      renderTypeCards(counts);
+
+      // Render main grid
+      applyFiltersAndSort();
+
+      // Event listeners
+      document.getElementById('globalSearch').addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+          currentPage = 0;
+          applyFiltersAndSort();
+        }, 300);
+      });
+
+
+      document.getElementById('sortChips').querySelectorAll('.sort-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.getElementById('sortChips').querySelectorAll('.sort-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          setSort(chip.dataset.sort);
+        });
+      });
+
+      document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        currentPage++;
+        renderMainGrid();
+      });
+
+      document.getElementById('modalClose').addEventListener('click', closeItemModal);
+      document.getElementById('itemModal').addEventListener('click', (e) => {
+        if (e.target.id === 'itemModal') closeItemModal();
+      });
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+          const item = question.parentElement;
+          item.classList.toggle('open');
+        });
+      });
+
+      // Handle hash navigation
+      if (window.location.hash.startsWith('#item-')) {
+        const id = window.location.hash.replace('#item-', '');
+        openItemModal(id);
+      }
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash.startsWith('#item-')) {
+          const id = window.location.hash.replace('#item-', '');
+          openItemModal(id);
+        } else {
+          closeItemModal();
+        }
+      });
+    }
+
+    // Start
+    init();
+  </script>
+
+  <script src="/auth.js"></script>
+  <script>VibeclawAuth.init().then(function(){VibeclawAuth.renderButton('auth-container');});</script>
+  <script src="/clawdio.js"></script>
+
+  <!-- ASCII Claw Background -->
+  <script>
+  (function() {
+    var cvs = document.getElementById('hero-canvas');
+    if (!cvs) return;
+    function init() {
+      var W = window.innerWidth, H = window.innerHeight;
+      if (!W || !H) return;
+      var dpr = window.devicePixelRatio || 1;
+      cvs.width = W * dpr; cvs.height = H * dpr;
+      var ctx = cvs.getContext('2d');
+      ctx.scale(dpr, dpr);
+      var CHARS = '.,-~:;=!*#$@░▒▓█', CL = CHARS.length;
+      var COLS = 160, ROWS = 90;
+      var cw = W / COLS, ch = H / ROWS;
+      var fs = Math.max(11, Math.min(cw * 1.4, ch * 0.95));
+      var A = 0.5, B = 0.3, running = true, raf = 0;
+      var lastFrame = 0, INTERVAL = 1000 / 12;
+      function render(ts) {
+        if (!running || document.hidden) return;
+        if (ts - lastFrame < INTERVAL) { raf = requestAnimationFrame(render); return; }
+        lastFrame = ts;
+        ctx.clearRect(0, 0, W, H);
+        var grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.45);
+        grad.addColorStop(0, 'rgba(255,60,60,0.12)'); grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        var out = new Int8Array(COLS * ROWS), zb = new Float32Array(COLS * ROWS);
+        for (var k = 0; k < out.length; k++) out[k] = -1;
+        var sA = Math.sin(A), cA = Math.cos(A), sB = Math.sin(B), cB = Math.cos(B);
+        var clawOpen = 0.5 + 0.3 * Math.sin(A * 1.5), S = 2.8;
+        function plot(x,y,z,nx,ny,nz) {
+          x*=S;y*=S;z*=S;z*=0.65;nz*=0.65;
+          var ry=y*cA-z*sA,rz=y*sA+z*cA,rx=x*cB+rz*sB;rz=-x*sB+rz*cB;
+          var D=1/(rz+12),px=(COLS/2+120*D*rx)|0,py=(ROWS/2+60*D*ry)|0;
+          var rny=ny*cA-nz*sA,rnz=ny*sA+nz*cA,rnx=nx*cB+rnz*sB;rnz=-nx*sB+rnz*cB;
+          var key=rnx*0.4+rny*0.5+rnz*0.6,fill=-rnx*0.2+rny*0.3-rnz*0.2;
+          var light=Math.max(key,0)+Math.max(fill,0)*0.5+0.25;
+          var lum=Math.min(Math.max((light*CL)|0,0),CL-1);
+          var idx=px+COLS*py;
+          if(py>=0&&py<ROWS&&px>=0&&px<COLS&&D>zb[idx]){zb[idx]=D;out[idx]=lum;}
+        }
+        var R=2.2,maxP=Math.PI*0.85;
+        for(var side=-1;side<=1;side+=2){
+          for(var p=0;p<maxP;p+=0.005){
+            var frac=p/maxP,tubeR=1.1*(1-0.78*frac);
+            var cx2=R*(1-Math.cos(p)),cy2=(R*Math.sin(p)+clawOpen)*side;
+            var dtx=R*Math.sin(p),dty=R*Math.cos(p)*side,tl=Math.sqrt(dtx*dtx+dty*dty)||1;
+            dtx/=tl;dty/=tl;var nnx=-dty,nny=dtx;
+            for(var t=0;t<6.28;t+=0.02){var ct=Math.cos(t),st=Math.sin(t);plot(cx2+tubeR*ct*nnx,cy2+tubeR*ct*nny,tubeR*st,ct*nnx,ct*nny,st);}
+          }
+        }
+        var jR=1.3;
+        for(var p=0;p<3.14;p+=0.02){var sp=Math.sin(p),cp=Math.cos(p);for(var t=0;t<6.28;t+=0.02){var st=Math.sin(t),ct=Math.cos(t);plot(jR*sp*ct-0.4,jR*sp*st,jR*cp,sp*ct,sp*st,cp);}}
+        for(var p=0;p<3.5;p+=0.02){var aR=1.1-0.1*p,ax=-0.4-p*0.8;for(var t=0;t<6.28;t+=0.02){var ct=Math.cos(t),st=Math.sin(t);plot(ax,aR*ct,aR*st,0,ct,st);}}
+        ctx.font=fs+"px 'Fragment Mono','JetBrains Mono',monospace";
+        ctx.textBaseline='middle';ctx.textAlign='center';
+        for(var j=0;j<ROWS;j++){for(var i=0;i<COLS;i++){var ci=out[i+COLS*j];if(ci>=0){var b=ci/(CL-1);ctx.fillStyle='rgba(255,100,100,'+(0.85+b*0.15).toFixed(2)+')';ctx.shadowColor='#ff6666';ctx.shadowBlur=b>0?14+b*30:0;ctx.fillText(CHARS[ci],i*cw+cw/2,j*ch+ch/2);}}}
+        ctx.shadowBlur=0;
+        A+=0.002;B+=0.0015;
+        raf=requestAnimationFrame(render);
+      }
+      var obs=new IntersectionObserver(function(e){if(e[0].isIntersecting){running=true;raf=requestAnimationFrame(render);}else{running=false;cancelAnimationFrame(raf);}});
+      obs.observe(cvs);
+      document.addEventListener('visibilitychange',function(){if(document.hidden){running=false;cancelAnimationFrame(raf);}else{running=true;raf=requestAnimationFrame(render);}});
+    }
+    document.fonts.ready.then(init);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles — VibeClaw</title>
+  <meta name="description" content="AI news, model reviews, and think pieces from VibeClaw. Stay current on open-source AI models, agent frameworks, and the tools shaping the future." />
+  <meta property="og:title" content="VibeClaw Articles — AI Models, Reviews & Think Pieces">
+  <meta property="og:description" content="Stay current on open-source AI models, agent frameworks, and the tools shaping the future.">
+  <meta property="og:image" content="https://vibeclaw.dev/og-image.png">
+  <meta property="og:url" content="https://vibeclaw.dev/news">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VibeClaw Articles — AI Models, Reviews & Think Pieces">
+  <meta name="twitter:image" content="https://vibeclaw.dev/og-image.png">
+  <link rel="canonical" href="https://vibeclaw.dev/news">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #ff5c5c;
+      --accent-dim: rgba(255,92,92,0.15);
+      --surface: #111;
+      --surface-2: #1a1a1a;
+      --border: #222;
+      --border-hover: #444;
+      --black: #0a0a0a;
+      --text: #999;
+      --text-dim: #555;
+      --text-bright: #e0e0e0;
+      --mono: 'Fragment Mono', 'JetBrains Mono', monospace;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --code: 'JetBrains Mono', 'SF Mono', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--black); color: var(--text); min-height: 100vh; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    .nav { display: flex; align-items: center; padding: 14px 24px; border-bottom: 1px solid var(--border); background: var(--black); position: sticky; top: 0; z-index: 100; }
+    .nav-logo { font-family: var(--mono); font-weight: 700; color: var(--text-bright); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .nav-logo:hover { text-decoration: none; color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; margin-left: auto; align-items: center; }
+    .nav-links a { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-bright); text-decoration: none; }
+    .nav-links a.active { color: var(--accent); }
+    @media (max-width: 600px) {
+      .nav { padding: 10px 12px; }
+      .nav-logo img { height: 28px !important; }
+      .nav-links { gap: 10px; }
+      .nav-links a { font-size: 0.6rem; }
+      .page { padding: 20px 12px 40px; }
+      .page-header h1 { font-size: 1.4rem; }
+    }
+
+    /* Page container */
+    .page { max-width: 1440px; margin: 0 auto; padding: 32px 40px 60px; }
+
+    /* Page header */
+    .page-header { margin-bottom: 24px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .page-header h1 { font-family: var(--sans); font-size: 1.8rem; font-weight: 800; color: var(--text-bright); }
+    .article-count { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); }
+
+    /* Search bar */
+    .search-container { margin-bottom: 20px; }
+    .search-input { 
+      width: 100%; 
+      max-width: 500px; 
+      padding: 12px 16px; 
+      font-family: var(--mono); 
+      font-size: 0.85rem; 
+      background: var(--surface); 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      color: var(--text-bright); 
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { 
+      outline: none; 
+      border-color: var(--accent); 
+    }
+    .search-input::placeholder { color: var(--text-dim); }
+
+    /* Tags filter */
+    .tags-bar { 
+      display: flex; 
+      gap: 6px; 
+      flex-wrap: nowrap; 
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      margin-bottom: 28px; 
+      position: sticky; 
+      top: 65px; 
+      background: var(--black); 
+      padding: 12px 0; 
+      z-index: 90;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .tags-bar::-webkit-scrollbar { display: none; }
+    .tags-bar.stuck { border-bottom-color: var(--border); }
+    .tag-btn { flex-shrink: 0; }
+    .tag-btn { 
+      font-family: var(--mono); 
+      font-size: 0.6rem; 
+      padding: 4px 10px; 
+      border-radius: 20px; 
+      border: 1px solid var(--border); 
+      background: transparent; 
+      color: var(--text-dim); 
+      cursor: pointer; 
+      transition: all 0.15s; 
+      text-transform: uppercase; 
+      letter-spacing: 0.04em; 
+    }
+    .tag-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tag-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+    /* Hero Section with cinematic overlay */
+    .hero-section { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 32px; }
+    @media (min-width: 768px) { .hero-section { grid-template-columns: 2fr 1fr; } }
+
+    .hero-card { 
+      position: relative; 
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      background: var(--surface); 
+      overflow: hidden; 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      min-height: 450px;
+    }
+    .hero-card:hover { 
+      border-color: var(--accent); 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,92,92,0.15);
+    }
+    .hero-card.expanded { cursor: default; transform: none; }
+    
+    .hero-img-container { 
+      position: relative; 
+      width: 100%; 
+      height: 450px; 
+      overflow: hidden;
+    }
+    .hero-img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      transition: transform 0.5s ease;
+    }
+    .hero-card:hover .hero-img { transform: scale(1.05); }
+    
+    .hero-overlay { 
+      position: absolute; 
+      bottom: 0; 
+      left: 0; 
+      right: 0; 
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 50%, transparent 100%); 
+      padding: 32px 24px 24px; 
+    }
+    
+    .hero-label { 
+      font-family: var(--mono); 
+      font-size: 0.6rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.1em; 
+      color: var(--accent); 
+      margin-bottom: 10px; 
+    }
+    .hero-title { 
+      font-family: var(--sans); 
+      font-size: 1.8rem; 
+      font-weight: 800; 
+      color: var(--text-bright); 
+      line-height: 1.2; 
+      margin-bottom: 12px; 
+    }
+    .hero-summary { 
+      font-family: var(--mono); 
+      font-size: 0.85rem; 
+      color: var(--text); 
+      line-height: 1.6; 
+      margin-bottom: 12px; 
+    }
+    .hero-meta { 
+      display: flex; 
+      gap: 12px; 
+      align-items: center; 
+      flex-wrap: wrap;
+    }
+    .hero-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .reading-time { 
+      font-family: var(--mono); 
+      font-size: 0.6rem; 
+      color: var(--text-dim); 
+      display: flex; 
+      align-items: center; 
+      gap: 4px;
+    }
+
+    /* Sidebar */
+    .sidebar { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 0; 
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      background: var(--surface); 
+      overflow: hidden; 
+      max-height: 450px;
+    }
+    .sidebar-header { 
+      font-family: var(--mono); 
+      font-size: 0.65rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.1em; 
+      color: var(--text-dim); 
+      padding: 14px 16px 10px; 
+      border-bottom: 1px solid var(--border); 
+    }
+    .sidebar-item { 
+      display: flex; 
+      gap: 12px; 
+      padding: 14px 16px; 
+      border-bottom: 1px solid var(--border); 
+      cursor: pointer; 
+      transition: background 0.15s; 
+      align-items: flex-start; 
+    }
+    .sidebar-item:last-child { border-bottom: none; }
+    .sidebar-item:hover { background: var(--surface-2); }
+    .sidebar-thumb { 
+      width: 72px; 
+      height: 50px; 
+      border-radius: 6px; 
+      object-fit: cover; 
+      flex-shrink: 0; 
+    }
+    .sidebar-text { flex: 1; min-width: 0; }
+    .sidebar-title { 
+      font-family: var(--sans); 
+      font-size: 0.82rem; 
+      font-weight: 700; 
+      color: var(--text-bright); 
+      line-height: 1.3; 
+      margin-bottom: 4px; 
+      display: -webkit-box; 
+      -webkit-line-clamp: 2; 
+      -webkit-box-orient: vertical; 
+      overflow: hidden; 
+    }
+    .sidebar-date { font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); }
+
+    /* Trending strip */
+    .trending-section { margin-bottom: 40px; }
+    .trending-header { 
+      font-family: var(--mono); 
+      font-size: 0.7rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.1em; 
+      color: var(--text-dim); 
+      padding-bottom: 10px; 
+      margin-bottom: 16px;
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+    }
+    .trending-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .trending-strip { 
+      display: flex; 
+      gap: 16px; 
+      overflow-x: auto; 
+      scroll-behavior: smooth;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .trending-strip::-webkit-scrollbar { height: 6px; }
+    .trending-strip::-webkit-scrollbar-track { background: transparent; }
+    .trending-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .trending-strip::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+    
+    .trending-card { 
+      flex: 0 0 280px; 
+      border: 1px solid var(--border); 
+      border-radius: 10px; 
+      background: var(--surface); 
+      overflow: hidden; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+    }
+    .trending-card:hover { 
+      border-color: var(--accent); 
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,92,92,0.1);
+    }
+    .trending-card-img { width: 100%; height: 140px; object-fit: cover; }
+    .trending-card-content { padding: 14px; }
+    .trending-card-title { 
+      font-family: var(--sans); 
+      font-size: 0.9rem; 
+      font-weight: 700; 
+      color: var(--text-bright); 
+      line-height: 1.3; 
+      margin-bottom: 6px;
+      display: -webkit-box; 
+      -webkit-line-clamp: 2; 
+      -webkit-box-orient: vertical; 
+      overflow: hidden; 
+    }
+    .trending-card-meta { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      gap: 8px;
+    }
+
+    /* Newsletter CTA */
+    .newsletter-cta { 
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border); 
+      border-radius: 12px; 
+      padding: 24px 28px; 
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .newsletter-text { flex: 1; min-width: 250px; }
+    .newsletter-title { 
+      font-family: var(--sans); 
+      font-size: 1.1rem; 
+      font-weight: 700; 
+      color: var(--text-bright); 
+      margin-bottom: 6px;
+    }
+    .newsletter-subtitle { 
+      font-family: var(--mono); 
+      font-size: 0.75rem; 
+      color: var(--text-dim); 
+    }
+    .newsletter-input-group { 
+      display: flex; 
+      gap: 10px; 
+      flex: 1;
+      min-width: 250px;
+    }
+    .newsletter-input { 
+      flex: 1;
+      padding: 10px 14px; 
+      font-family: var(--mono); 
+      font-size: 0.8rem; 
+      background: var(--black); 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      color: var(--text-bright); 
+    }
+    .newsletter-input:disabled { opacity: 0.5; cursor: not-allowed; }
+    .newsletter-btn { 
+      padding: 10px 20px; 
+      font-family: var(--mono); 
+      font-size: 0.75rem; 
+      background: var(--accent); 
+      color: white; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: not-allowed; 
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* More Stories Grid */
+    .more-section { margin-top: 8px; }
+    .section-header { 
+      font-family: var(--mono); 
+      font-size: 0.7rem; 
+      text-transform: uppercase; 
+      letter-spacing: 0.1em; 
+      color: var(--text-dim); 
+      padding-bottom: 10px; 
+      border-bottom: 1px solid var(--border); 
+      margin-bottom: 16px; 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+    }
+    .section-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .more-grid { 
+      display: grid; 
+      grid-template-columns: 1fr; 
+      gap: 16px; 
+      margin-bottom: 32px;
+    }
+    @media (min-width: 600px) { .more-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .more-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (min-width: 1200px) { .more-grid { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+
+    /* Card */
+    .card { 
+      border: 1px solid var(--border); 
+      border-radius: 10px; 
+      background: var(--surface); 
+      overflow: hidden; 
+      cursor: pointer; 
+      transition: all 0.3s ease; 
+      display: flex; 
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .card.fade-in {
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card:hover { 
+      border-color: var(--accent); 
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(255,92,92,0.12);
+    }
+    .card.expanded { 
+      cursor: default; 
+      grid-column: 1 / -1;
+      transform: translateY(0);
+    }
+    .card-img { width: 100%; height: 180px; object-fit: cover; }
+    .card-content { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { 
+      font-family: var(--sans); 
+      font-size: 0.95rem; 
+      font-weight: 700; 
+      color: var(--text-bright); 
+      line-height: 1.3; 
+      margin-bottom: 8px; 
+    }
+    .card-summary { 
+      font-family: var(--mono); 
+      font-size: 0.72rem; 
+      color: var(--text); 
+      line-height: 1.5; 
+      flex: 1; 
+      margin-bottom: 12px; 
+      display: -webkit-box; 
+      -webkit-line-clamp: 3; 
+      -webkit-box-orient: vertical; 
+      overflow: hidden; 
+    }
+    .card-footer { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      gap: 10px;
+    }
+    .card-meta { 
+      display: flex; 
+      gap: 10px; 
+      align-items: center; 
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .card-date { font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); }
+    .card-source { font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); }
+    .card-source a { color: var(--text-dim); text-decoration: none; }
+    .card-source a:hover { color: var(--accent); text-decoration: underline; }
+    .source-badge { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: 0.55rem; color: var(--text-dim); background: var(--surface-2); padding: 2px 8px; border-radius: 4px; }
+    .source-badge::before { content: '↗'; font-size: 0.5rem; }
+    .card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tag { 
+      font-family: var(--mono); 
+      font-size: 0.5rem; 
+      padding: 3px 7px; 
+      border-radius: 8px; 
+      background: var(--accent-dim); 
+      color: var(--accent); 
+      text-transform: uppercase; 
+      letter-spacing: 0.03em; 
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .share-btn {
+      padding: 6px 10px;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .share-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Article body */
+    .article-body { 
+      display: none; 
+      padding: 20px 24px 24px; 
+      border-top: 1px solid var(--border); 
+    }
+    .expanded .article-body { display: block; }
+    .article-body h1, .article-body h2, .article-body h3, .article-body h4 { 
+      font-family: var(--sans); 
+      color: var(--text-bright); 
+      margin: 20px 0 8px; 
+    }
+    .article-body h2 { font-size: 1.2rem; }
+    .article-body h3 { font-size: 1rem; }
+    .article-body p { 
+      font-size: 0.85rem; 
+      line-height: 1.7; 
+      margin-bottom: 12px; 
+      color: var(--text); 
+    }
+    .article-body strong { color: var(--text-bright); }
+    .article-body a { color: var(--accent); }
+    .article-body ul { padding-left: 20px; margin-bottom: 12px; }
+    .article-body li { 
+      font-size: 0.85rem; 
+      line-height: 1.7; 
+      color: var(--text); 
+      margin-bottom: 4px; 
+    }
+    .article-body code { 
+      font-family: var(--code); 
+      font-size: 0.8rem; 
+      background: var(--surface-2); 
+      padding: 2px 6px; 
+      border-radius: 4px; 
+      color: var(--accent); 
+    }
+    .article-body pre { 
+      background: var(--surface-2); 
+      border: 1px solid var(--border); 
+      border-radius: 8px; 
+      padding: 16px; 
+      margin-bottom: 12px; 
+      overflow-x: auto; 
+    }
+    .article-body pre code { 
+      background: none; 
+      padding: 0; 
+      font-size: 0.78rem; 
+      color: var(--text); 
+    }
+    .article-body blockquote { 
+      border-left: 3px solid var(--accent); 
+      padding-left: 16px; 
+      margin: 12px 0; 
+      color: var(--text-dim); 
+      font-style: italic; 
+    }
+    .article-body table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      margin-bottom: 12px; 
+      font-family: var(--mono); 
+      font-size: 0.75rem; 
+    }
+    .article-body td { 
+      padding: 8px 12px; 
+      border-bottom: 1px solid var(--border); 
+      color: var(--text); 
+    }
+    .article-body hr { 
+      border: none; 
+      border-top: 1px solid var(--border); 
+      margin: 20px 0; 
+    }
+    .collapse-btn { 
+      font-family: var(--mono); 
+      font-size: 0.7rem; 
+      color: var(--text-dim); 
+      background: none; 
+      border: 1px solid var(--border); 
+      border-radius: 6px; 
+      padding: 6px 14px; 
+      cursor: pointer; 
+      margin-top: 16px; 
+      transition: all 0.15s; 
+    }
+    .collapse-btn:hover { 
+      border-color: var(--accent); 
+      color: var(--accent); 
+    }
+
+    /* Load More */
+    .load-more-container { 
+      text-align: center; 
+      margin: 40px 0;
+    }
+    .load-more-btn {
+      padding: 12px 32px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-bright);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .load-more-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+    .load-more-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--text-bright);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(255,92,92,0.3);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      right: 30px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-bright);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1001;
+    }
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Footer */
+    .footer { 
+      border-top: 1px solid var(--border); 
+      padding: 24px; 
+      text-align: center; 
+      font-family: var(--mono); 
+      font-size: 0.65rem; 
+      color: var(--text-dim); 
+    }
+    .footer a { color: var(--text-dim); }
+    .footer a:hover { color: var(--accent); }
+    .footer-stats {
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* Empty state */
+    .empty { 
+      text-align: center; 
+      padding: 60px 24px; 
+      grid-column: 1 / -1; 
+    }
+    .empty-emoji { font-size: 3rem; margin-bottom: 12px; }
+    .empty h2 { 
+      font-family: var(--sans); 
+      font-size: 1.2rem; 
+      color: var(--text-bright); 
+      margin-bottom: 8px; 
+    }
+    .empty p { font-size: 0.85rem; color: var(--text-dim); }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero-img-container { height: 280px; }
+      .hero-title { font-size: 1.4rem; }
+      .hero-overlay { padding: 20px 16px 16px; }
+      .newsletter-cta { 
+        flex-direction: column; 
+        padding: 20px;
+      }
+      .newsletter-input-group {
+        flex-direction: column;
+        width: 100%;
+      }
+      .trending-card { flex: 0 0 240px; }
+      .back-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  
+    /* ── Canonical Nav ── */
+    nav { background: rgba(0,0,0,0.85); border-bottom: 1px solid var(--border,#1a1a1a); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 500; }
+    .nav-inner { width: 100%; padding: 0 32px; box-sizing: border-box; height: 52px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--mono,'Courier New',monospace); font-size: 0.9rem; font-weight: 600; color: var(--accent,#ff5c5c); text-decoration: none; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; margin: 0; padding: 0; }
+    .nav-links a { font-family: var(--mono,'Courier New',monospace); font-size: 0.78rem; color: var(--text-dim,#666); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-bright,#fff); }
+    .nav-links a.nav-active { color: var(--text-bright,#fff); }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0 12px; height: 48px; }
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: 0.6rem; }
+      .nav-hide-mobile { display: none; }
+    }
+
+    </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="vibeclaw.dev home"><img src="/logo.png" alt="VibeClaw" style="height:44px;vertical-align:middle;"></a>
+      <ul class="nav-links" role="list">
+        <li><a href="/explore.html">Explore</a></li>
+        <li><a href="/create.html">Create</a></li>
+        <li class="nav-hide-mobile"><a href="/forge.html">Forge</a></li>
+        <li class="nav-hide-mobile"><a href="/news.html">News</a></li>
+        <li class="nav-hide-mobile"><a href="/docs/">Docs</a></li>
+        <li class="nav-more-wrap" style="position:relative;">
+          <button id="nav-more-btn" style="background:none;border:1px solid var(--border,#1a1a1a);border-radius:6px;padding:3px 8px;font-family:var(--mono,'Courier New',monospace);font-size:0.62rem;color:var(--text-dim,#666);cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all 0.15s;white-space:nowrap;">
+            More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="nav-more-menu" style="display:none;position:absolute;top:calc(100% + 6px);right:0;background:#111;border:1px solid #222;border-radius:8px;padding:6px 0;min-width:180px;z-index:1000;box-shadow:0 8px 24px rgba(0,0,0,0.4);">
+            <a href="/library.html" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;transition:background 0.1s;">My Library</a>
+            <a href="/gallery.html" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;transition:background 0.1s;">Wallpapers</a>
+            <div style="height:1px;background:#222;margin:4px 0;"></div>
+            <a href="https://openclaw.ai" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;transition:background 0.1s;">OpenClaw</a>
+            <a href="https://github.com/jasonkneen/vibeclaw" style="display:block;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;transition:background 0.1s;">GitHub</a>
+            <a href="https://x.com/i/communities/2023680827435978937" style="display:flex;align-items:center;gap:6px;padding:8px 16px;font-family:var(--mono,'Courier New',monospace);font-size:0.75rem;color:#ccc;text-decoration:none;transition:background 0.1s;"><svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px;"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Community</a>
+          </div>
+        </li>
+        <li id="auth-container" style="margin-left:4px;"></li>
+      </ul>
+    </div>
+  </nav>
+<script>
+    (function(){
+      var btn=document.getElementById('nav-more-btn'),menu=document.getElementById('nav-more-menu');
+      if(!btn||!menu)return;
+      btn.addEventListener('click',function(e){e.stopPropagation();var o=menu.style.display!=='none';menu.style.display=o?'none':'block';btn.style.borderColor=o?'var(--border,#1a1a1a)':'var(--accent,#ff5c5c)';btn.style.color=o?'var(--text-dim,#666)':'var(--accent,#ff5c5c)';});
+      document.addEventListener('click',function(){menu.style.display='none';btn.style.borderColor='var(--border,#1a1a1a)';btn.style.color='var(--text-dim,#666)';});
+      menu.querySelectorAll('a').forEach(function(a){a.addEventListener('mouseenter',function(){a.style.background='#1a1a1a';});a.addEventListener('mouseleave',function(){a.style.background='transparent';});});
+      var path=location.pathname.replace(/\/$/,'')||'/';
+      document.querySelectorAll('.nav-links a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&path.endsWith(h))a.classList.add('nav-active');});
+    })();
+  </script>
+
+  <div class="page">
+    <div class="page-header">
+      <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:inline-block;vertical-align:-3px;margin-right:4px;"><circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>News</h1>
+      <span class="article-count" id="article-count"></span>
+    </div>
+
+    <div class="search-container">
+      <input 
+        type="text" 
+        id="search-input" 
+        class="search-input" 
+        placeholder="Search articles..."
+      />
+    </div>
+
+    <div class="tags-bar" id="tags-bar"></div>
+
+    <!-- Hero + Sidebar -->
+    <div id="hero-section"></div>
+
+    <!-- Trending -->
+    <div id="trending-section"></div>
+
+    <!-- Newsletter CTA -->
+    <div class="newsletter-cta">
+      <div class="newsletter-text">
+        <div class="newsletter-title">Get AI news in your inbox</div>
+        <div class="newsletter-subtitle">Coming soon</div>
+      </div>
+      <div class="newsletter-input-group">
+        <input 
+          type="email" 
+          class="newsletter-input" 
+          placeholder="your@email.com" 
+          disabled
+        />
+        <button class="newsletter-btn" disabled>Subscribe</button>
+      </div>
+    </div>
+
+    <!-- More Stories -->
+    <div id="more-section"></div>
+
+    <!-- Load More -->
+    <div class="load-more-container" id="load-more-container" style="display: none;">
+      <button class="load-more-btn" id="load-more-btn">Load More Articles</button>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="back-to-top">↑</button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <div class="footer">
+    <div class="footer-stats" id="footer-stats"></div>
+    <a href="/">vibeclaw.dev</a> · <a href="/forge">Forge</a> · <a href="/library">Library</a> · <a href="https://github.com/jasonkneen/vibeclaw">GitHub</a>
+  </div>
+
+  <script>
+    function getIconSVG(name) {
+      const icons = {
+        'flame': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+        'bot': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>',
+        'newspaper': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>',
+        'terminal': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
+        'book-open': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+        'git-compare': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>',
+        'lightbulb': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>',
+        'library': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>',
+        'scale': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>',
+        'brain': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>',
+        'globe': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+        'star': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+        'message-circle': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        'rocket': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+        'file-text': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>',
+        'sparkles': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>',
+        'building': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>',
+        'search': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        'eye': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+        'shopping-cart': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
+        'wind': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>',
+        'telescope': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/></svg>',
+        'credit-card': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>',
+        'settings': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+        'monitor': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        'wrench': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+        'radio': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+        'plug': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
+        'watch': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg>',
+        'video': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2" ry="2"/></svg>',
+        'copyright': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg>',
+        'help-circle': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+        'badge': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/></svg>',
+        'shuffle': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>'
+      };
+      return icons[name] || '';
+    }
+
+    const TAG_ICONS = {
+      models: getIconSVG('bot'),
+      news: getIconSVG('newspaper'),
+      openclaw: getIconSVG('terminal'),
+      tutorial: getIconSVG('book-open'),
+      comparison: getIconSVG('git-compare'),
+      'think-piece': getIconSVG('lightbulb'),
+      guide: getIconSVG('library'),
+      legal: getIconSVG('scale'),
+      reasoning: getIconSVG('brain'),
+      'open-source': getIconSVG('globe'),
+      review: getIconSVG('star'),
+      explainer: getIconSVG('message-circle'),
+      release: getIconSVG('rocket'),
+      changelog: getIconSVG('file-text'),
+      'vibe-coding': getIconSVG('sparkles'),
+      industry: getIconSVG('building'),
+      microsoft: getIconSVG('building'),
+      google: getIconSVG('search'),
+      meta: getIconSVG('eye'),
+      alibaba: getIconSVG('shopping-cart'),
+      mistral: getIconSVG('wind'),
+      deepseek: getIconSVG('telescope'),
+      pricing: getIconSVG('credit-card'),
+      agents: getIconSVG('bot'),
+      browser: getIconSVG('globe'),
+      devops: getIconSVG('settings'),
+      coding: getIconSVG('monitor'),
+      automation: getIconSVG('wrench'),
+      protocol: getIconSVG('radio'),
+      mcp: getIconSVG('plug'),
+      multilingual: getIconSVG('globe'),
+      hardware: getIconSVG('wrench'),
+      wearables: getIconSVG('watch'),
+      'video-ai': getIconSVG('video'),
+      copyright: getIconSVG('copyright'),
+      ethics: getIconSVG('help-circle'),
+      chatgpt: getIconSVG('message-circle'),
+      openai: getIconSVG('brain'),
+      'free-models': getIconSVG('badge'),
+      openrouter: getIconSVG('shuffle')
+    };
+
+    let articles = [];
+    let activeTag = null;
+    let searchQuery = '';
+    let visibleCount = 12;
+    let observer = null;
+
+    async function loadArticles() {
+      // Try API first (dynamic from DB), fall back to static JSON
+      let dynamic = [], static_ = [];
+      try {
+        const [apiRes, jsonRes] = await Promise.allSettled([
+          fetch('/api/articles').then(r => r.ok ? r.json() : []),
+          fetch('/news-data.json').then(r => r.ok ? r.json() : [])
+        ]);
+        if (apiRes.status === 'fulfilled') dynamic = apiRes.value || [];
+        if (jsonRes.status === 'fulfilled') static_ = jsonRes.value || [];
+      } catch {}
+      const slugs = new Set(dynamic.map(a => a.slug));
+      articles = [...dynamic, ...static_.filter(a => !slugs.has(a.slug))];
+      articles.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      // Update footer stats
+      const statsEl = document.getElementById('footer-stats');
+      if (statsEl) {
+        statsEl.textContent = `${articles.length} articles · Updated daily · Powered by VibeClaw`;
+      }
+
+      renderTags();
+      render();
+      setupScrollEffects();
+    }
+
+    function calculateReadingTime(html) {
+      const text = html.replace(/<[^>]*>/g, ' ');
+      const words = text.trim().split(/\s+/).length;
+      const minutes = Math.ceil(words / 200);
+      return `${minutes} min read`;
+    }
+
+    function filterArticles() {
+      let filtered = articles;
+      
+      if (activeTag) {
+        filtered = filtered.filter(a => a.tags.includes(activeTag));
+      }
+      
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        filtered = filtered.filter(a => 
+          a.title.toLowerCase().includes(query) || 
+          a.summary.toLowerCase().includes(query) ||
+          a.tags.some(t => t.toLowerCase().includes(query))
+        );
+      }
+      
+      return filtered;
+    }
+
+    function renderTags() {
+      const allTags = [...new Set(articles.flatMap(a => a.tags))].sort();
+      const bar = document.getElementById('tags-bar');
+      bar.innerHTML = `<button class="tag-btn ${!activeTag ? 'active' : ''}" onclick="filterTag(null)">All</button>` +
+        allTags.map(t => {
+          const icon = TAG_ICONS[t] || '';
+          return `<button class="tag-btn ${activeTag === t ? 'active' : ''}" onclick="filterTag('${t}')">${icon} ${t}</button>`;
+        }).join('');
+    }
+
+    function filterTag(tag) {
+      activeTag = tag;
+      visibleCount = 12;
+      renderTags();
+      render();
+    }
+
+    function fmtDate(d) {
+      return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function tagHtml(tags, limit = 2) {
+      return tags.slice(0, limit).map(t => {
+        const icon = TAG_ICONS[t] || '';
+        return `<span class="tag">${icon ? icon + ' ' : ''}${t}</span>`;
+      }).join('');
+    }
+
+    function bodyHtml(a) {
+      return `<div class="article-body">${a.html}<button class="collapse-btn" onclick="collapseArticle('${a.slug}', event)">↑ Collapse</button></div>`;
+    }
+
+    function shareArticle(slug, event) {
+      event.stopPropagation();
+      const url = `https://vibeclaw.dev/news#${slug}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Link copied to clipboard!');
+      }).catch(() => {
+        showToast('Failed to copy link');
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    function render() {
+      const filtered = filterArticles();
+      const countEl = document.getElementById('article-count');
+      if (countEl) countEl.textContent = `${filtered.length} article${filtered.length !== 1 ? 's' : ''}`;
+
+      const heroEl = document.getElementById('hero-section');
+      const trendingEl = document.getElementById('trending-section');
+      const moreEl = document.getElementById('more-section');
+      const loadMoreContainer = document.getElementById('load-more-container');
+
+      if (!filtered.length) {
+        heroEl.innerHTML = '';
+        trendingEl.innerHTML = '';
+        moreEl.innerHTML = `<div class="empty"><div class="empty-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><h2>No articles found</h2><p>Try a different search or tag.</p></div>`;
+        loadMoreContainer.style.display = 'none';
+        return;
+      }
+
+      // Hero + Sidebar
+      const hero = filtered[0];
+      const sidebar = filtered.slice(1, 5);
+      
+      const heroImg = hero.image && (hero.image.startsWith('/') || hero.image.startsWith('http'));
+      
+      heroEl.innerHTML = `
+        <div class="hero-section">
+          <div class="hero-card" id="article-${hero.slug}" onclick="toggleArticle('${hero.slug}')">
+            <div class="hero-img-container">
+              ${heroImg ? `<img class="hero-img" src="${hero.image}" alt="${hero.title}" loading="lazy">` : ''}
+              <div class="hero-overlay">
+                <div class="hero-label">Featured · ${fmtDate(hero.date)}${hero.source ? ` · <a href="${hero.source}" target="_blank" rel="noopener" style="color:var(--text-dim)">${hero.sourceLabel || 'Source'}</a>` : ''}</div>
+                <div class="hero-title">${hero.title}</div>
+                <div class="hero-summary">${hero.summary}</div>
+                <div class="hero-meta">
+                  <div class="reading-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;display:inline-block;vertical-align:-1px;margin-right:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${calculateReadingTime(hero.html)}</div>
+                  <div class="hero-tags">${tagHtml(hero.tags, 3)}</div>
+                </div>
+              </div>
+            </div>
+            ${bodyHtml(hero)}
+          </div>
+          ${sidebar.length ? `
+          <div class="sidebar">
+            <div class="sidebar-header">Latest Stories</div>
+            ${sidebar.map(a => {
+              const img = a.image && (a.image.startsWith('/') || a.image.startsWith('http'));
+              return `
+              <div class="sidebar-item" onclick="scrollToArticle('${a.slug}')">
+                ${img ? `<img class="sidebar-thumb" src="${a.image}" alt="" loading="lazy">` : ''}
+                <div class="sidebar-text">
+                  <div class="sidebar-title">${a.title}</div>
+                  <div class="sidebar-date">${fmtDate(a.date)}${a.sourceLabel ? ` · ${a.sourceLabel}` : ''} · ${calculateReadingTime(a.html)}</div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>` : ''}
+        </div>`;
+
+      // Trending (most recent 5, skip hero)
+      const trending = filtered.slice(1, 6);
+      if (trending.length > 0) {
+        trendingEl.innerHTML = `
+          <div class="trending-section">
+            <div class="trending-header"><span class="trending-dot"></span>Trending Now</div>
+            <div class="trending-strip">
+              ${trending.map(a => {
+                const img = a.image && (a.image.startsWith('/') || a.image.startsWith('http'));
+                return `
+                <div class="trending-card" onclick="scrollToArticle('${a.slug}')">
+                  ${img ? `<img class="trending-card-img" src="${a.image}" alt="${a.title}" loading="lazy">` : ''}
+                  <div class="trending-card-content">
+                    <div class="trending-card-title">${a.title}</div>
+                    <div class="trending-card-meta">
+                      <span class="card-date">${fmtDate(a.date)}</span>
+                      ${a.source ? `<a href="${a.source}" target="_blank" rel="noopener" class="source-badge" onclick="event.stopPropagation()">${a.sourceLabel || 'Source'}</a>` : ''}
+                      <span class="reading-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;display:inline-block;vertical-align:-1px;margin-right:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${calculateReadingTime(a.html)}</span>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      } else {
+        trendingEl.innerHTML = '';
+      }
+
+      // More Stories Grid (skip hero)
+      const gridItems = filtered.slice(1);
+      
+      // Group by date
+      const groups = {};
+      for (const a of gridItems) {
+        if (!groups[a.date]) groups[a.date] = [];
+        groups[a.date].push(a);
+      }
+
+      const sortedDates = Object.keys(groups).sort((a, b) => new Date(b) - new Date(a));
+      
+      let html = '';
+      let itemCount = 0;
+      
+      for (const date of sortedDates) {
+        const items = groups[date];
+        const d = new Date(date);
+        const label = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        
+        const visibleItems = items.filter((_, idx) => itemCount + idx < visibleCount);
+        itemCount += items.length;
+        
+        if (visibleItems.length === 0) continue;
+        
+        html += `<div class="section-header"><span class="section-dot"></span>${label}</div>`;
+        html += `<div class="more-grid">`;
+        html += visibleItems.map(a => {
+          const img = a.image && (a.image.startsWith('/') || a.image.startsWith('http'));
+          return `
+          <div class="card" id="article-${a.slug}" onclick="toggleArticle('${a.slug}')">
+            ${img ? `<img class="card-img" src="${a.image}" alt="${a.title}" loading="lazy">` : ''}
+            <div class="card-content">
+              <div class="card-title">${a.title}</div>
+              <div class="card-summary">${a.summary}</div>
+              <div class="card-footer">
+                <div class="card-meta">
+                  <span class="card-date">${fmtDate(a.date)}</span>
+                  ${a.source ? `<a href="${a.source}" target="_blank" rel="noopener" class="source-badge" onclick="event.stopPropagation()">${a.sourceLabel || 'Source'}</a>` : ''}
+                  <span class="reading-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;display:inline-block;vertical-align:-1px;margin-right:2px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${calculateReadingTime(a.html)}</span>
+                  <div class="card-tags">${tagHtml(a.tags)}</div>
+                </div>
+                <button class="share-btn" onclick="shareArticle('${a.slug}', event)" title="Share article">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </button>
+              </div>
+            </div>
+            ${bodyHtml(a)}
+          </div>`;
+        }).join('');
+        html += `</div>`;
+      }
+
+      moreEl.innerHTML = `<div class="more-section">${html}</div>`;
+
+      // Load more button
+      if (gridItems.length > visibleCount) {
+        loadMoreContainer.style.display = 'block';
+        document.getElementById('load-more-btn').disabled = false;
+      } else {
+        loadMoreContainer.style.display = 'none';
+      }
+
+      // Trigger fade-in animations
+      setTimeout(() => {
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, idx) => {
+          setTimeout(() => {
+            card.classList.add('fade-in');
+          }, idx * 50);
+        });
+      }, 100);
+
+      // Re-setup intersection observer
+      setupIntersectionObserver();
+    }
+
+    function loadMore() {
+      visibleCount += 12;
+      render();
+    }
+
+    function toggleArticle(slug) {
+      const card = document.getElementById('article-' + slug);
+      if (!card || card.classList.contains('expanded')) return;
+      card.classList.add('expanded');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function collapseArticle(slug, e) {
+      e.stopPropagation();
+      const card = document.getElementById('article-' + slug);
+      card.classList.remove('expanded');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function scrollToArticle(slug) {
+      const card = document.getElementById('article-' + slug);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => toggleArticle(slug), 400);
+      }
+    }
+
+    function setupScrollEffects() {
+      const backToTop = document.getElementById('back-to-top');
+      const tagsBar = document.getElementById('tags-bar');
+      
+      window.addEventListener('scroll', () => {
+        // Back to top button
+        if (window.scrollY > 500) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+        
+        // Sticky tags bar effect
+        if (window.scrollY > 200) {
+          tagsBar.classList.add('stuck');
+        } else {
+          tagsBar.classList.remove('stuck');
+        }
+      });
+      
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function setupIntersectionObserver() {
+      if (observer) observer.disconnect();
+      
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('fade-in');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '50px'
+      });
+      
+      document.querySelectorAll('.card').forEach(card => {
+        observer.observe(card);
+      });
+    }
+
+    // Search functionality
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      visibleCount = 12;
+      render();
+    });
+
+    // Load more button
+    document.getElementById('load-more-btn').addEventListener('click', loadMore);
+
+    // Initialize
+    loadArticles();
+  </script>
+
+  <script src="/auth.js"></script>
+  <script>
+    VibeclawAuth.init().then(function() {
+      VibeclawAuth.renderButton('auth-container');
+    });
+  </script>
+  <script src="/clawdio.js"></script>
+</body>
+</html>
